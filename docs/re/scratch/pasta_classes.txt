@@ -1,0 +1,1549 @@
+=== _TtC5Pasta11SidebarItem
+  m: description
+  m: controlTextDidEndEditing:
+  m: init
+  m: .cxx_destruct
+  m: type
+  m: title
+  m: icon
+  m: children
+  m: parent
+  m: __objc_empty_cache
+  m: (0x100921550)
+  m: (0x1009258d8)
+  m: (0x100921e68)
+  m: (0x100924cc8)
+  m: representedObject
+
+=== _TtC5Pasta20WBCollectionViewItem
+  m: contentBottomConstraint
+  m: setContentBottomConstraint:
+  m: wellView
+  m: setWellView:
+  m: appLabel
+  m: setAppLabel:
+  m: appIconImageView
+  m: setAppIconImageView:
+  m: favoriteImageView
+  m: setFavoriteImageView:
+  m: timeLabel
+  m: setTimeLabel:
+  m: shortcutLabel
+  m: setShortcutLabel:
+  m: shortcutContainer
+  m: setShortcutContainer:
+  m: shortcutOverlay
+  m: setShortcutOverlay:
+  m: viewDidDisappear
+  m: isSelected
+  m: setSelected:
+  m: mouseDown:
+  m: draggingImageComponents
+  m: popoverWillShow:
+  m: popoverWillClose:
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: popover
+  m: popoverOpen
+  m: delegate
+  m: isInfoVisible
+  m: _swift_deletedMethodError
+  m: isShowingShortcut
+  m: selected
+  m: (0x1009258e0)
+  m: (0x1009258e8)
+  m: (0x1009258f0)
+  m: (0x1009258f8)
+  m: (0x100925900)
+  m: (0x100925908)
+  m: (0x100925910)
+  m: (0x100925918)
+  m: (0x100925920)
+  m: (0x100925928)
+  m: (0x100925930)
+  m: (0x100925938)
+  m: (0x100925940)
+  m: (0x100925948)
+  m: (0x100925950)
+  m: (0x100925958)
+  m: (0x100925960)
+  m: (0x100925968)
+  m: (0x10091f8a0)
+  m: (0x100922590)
+  m: (0x100923f20)
+  m: (0x10091f898)
+  m: (0x100925970)
+  m: (0x100925978)
+  m: (0x100925980)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+  m: imageRep
+
+=== _TtC5Pasta26WBStaticClippingCollection
+  m: init
+  m: (0x100921e68)
+
+=== _TtC5Pasta7WBPanel
+  m: frameAutosaveName
+  m: canBecomeKeyWindow
+  m: initWithContentRect:styleMask:backing:defer:
+  m: makeKeyAndOrderFront:
+  m: windowDidBecomeKey:
+  m: windowDidResignKey:
+  m: windowWillReturnUndoManager:
+  m: flagsChanged:
+  m: performKeyEquivalent:
+  m: didDragClippingOutsideOfWindow:
+  m: didDropClipping:
+  m: makeFirstResponder:
+  m: isFadingOut
+  m: (0x100925988)
+  m: (0x100925990)
+  m: (0x100921f20)
+  m: (0x100922858)
+  m: (0x10091f8a8)
+  m: (0x10091f8b0)
+  m: (0x100925998)
+  m: (0x100921ad0)
+  m: (0x100922d50)
+  m: (0x10091f8b8)
+  m: (0x10091f8c0)
+  m: (0x100922848)
+
+=== _TtC5Pasta16WBCollectionView
+  m: makeTouchBar
+  m: touchBar:makeItemForIdentifier:
+  m: initWithCoder:
+  m: becomeFirstResponder
+  m: resignFirstResponder
+  m: menuForEvent:
+  m: flagsChanged:
+  m: cancelOperation:
+  m: deleteBackward:
+  m: deleteForward:
+  m: moveRight:
+  m: moveLeft:
+  m: moveDown:
+  m: moveUp:
+  m: insertNewline:
+  m: insertNewlineIgnoringFieldEditor:
+  m: keyDown:
+  m: draggingSession:movedToPoint:
+  m: draggingSession:endedAtPoint:operation:
+  m: initWithFrame:
+  m: .cxx_destruct
+  m: isDisplayingPopover
+  m: allowsAnimations
+  m: (0x100924cb0)
+  m: (0x100924cb8)
+  m: (0x10091f890)
+  m: (0x100920b48)
+  m: (0x10091f858)
+  m: (0x10091f8e8)
+  m: (0x100921ad0)
+  m: (0x10091fab0)
+  m: (0x10091fbb0)
+  m: (0x10091fbb8)
+  m: (0x1009229f8)
+  m: (0x1009229e8)
+  m: (0x1009229c8)
+  m: (0x100922a08)
+  m: (0x10091fac0)
+  m: (0x100924cc0)
+  m: (0x10091f8e0)
+  m: (0x10091f8d8)
+  m: (0x10091f8d0)
+  m: (0x100921ff0)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta24WBCollectionViewItemView
+  m: drawRect:
+  m: mouseDownCanMoveWindow
+  m: initWithFrame:
+  m: initWithCoder:
+  m: (0x10091f8f0)
+  m: (0x1009259a0)
+  m: (0x100921ff0)
+  m: (0x10091f890)
+
+=== _TtC5Pasta26OnboardingWindowController
+  m: windowDidLoad
+  m: initWithWindow:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: onDismiss
+  m: (0x10091f8f8)
+  m: (0x100922338)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta14WBClippingRule
+  m: all
+  m: any
+  m: none
+  m: only
+
+=== _TtC5Pasta20WBUTTypeClippingRule
+
+=== _TtC5Pasta22WBNSPboardClippingRule
+
+=== _TtC5Pasta19WBRegExClippingRule
+
+=== _TtC5Pasta20WBFlexibleGridLayout
+  m: invalidateLayout
+  m: prepareLayout
+  m: shouldInvalidateLayoutForBoundsChange:
+  m: collectionViewContentSize
+  m: layoutAttributesForElementsInRect:
+  m: layoutAttributesForItemAtIndexPath:
+  m: init
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: cache
+  m: __objc_empty_cache
+  m: horizontalSpacing
+  m: verticalSpacing
+  m: paddingRight
+  m: paddingLeft
+  m: paddingBottom
+  m: visibleRows
+  m: columns
+  m: viewWidth
+  m: viewHeight
+  m: rows
+  m: horizontalMarginSpace
+  m: verticalMarginSpace
+  m: itemWidth
+  m: itemHeight
+  m: (0x1009223f0)
+  m: (0x1009259a8)
+  m: (0x1009259b0)
+  m: (0x1009259b8)
+  m: (0x1009259c0)
+  m: (0x1009226a0)
+  m: (0x100921e68)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+  m: bounds
+  m: paddingTop
+  m: visibleVerticalMarginSpace
+  m: contentHeight
+
+=== _TtC5Pasta19WBAppSwitchObserver
+  m: init
+  m: switchedApplications:
+  m: description
+  m: .cxx_destruct
+  m: appStack
+  m: appSwitchTime
+  m: shortcutRecorder:canRecordShortcut:
+  m: shortcutRecorderDidEndRecording:
+  m: parent
+  m: (0x100921e68)
+  m: (0x10091f900)
+  m: (0x100921550)
+  m: (0x100924cc8)
+  m: stackLength
+  m: (0x1009242d0)
+  m: (0x1009242e0)
+
+=== _TtC5Pasta20PreferencesViewModel
+  m: preferences
+  m: __objc_empty_cache
+  m: _panelRows
+  m: _launchAtLogin
+  m: _swift_deletedMethodError
+  m: _playCopiedSound
+  m: _showPanelShortcut
+  m: _defaultAction
+  m: _resetSearchOnInactivity
+  m: _capacity
+  m: _panelColumns
+  m: _statusMenu
+  m: _ignorePasswords
+  m: _resetSidebarSelectionOnInactivity
+
+=== _TtC5Pasta27PreferencesWindowController
+  m: init
+  m: windowDidLoad
+  m: initWithWindow:
+  m: initWithCoder:
+  m: (0x100921e68)
+  m: (0x10091f8f8)
+  m: (0x100922338)
+  m: (0x10091f890)
+
+=== _TtC5Pasta6WBClip
+
+=== _TtC5Pasta10WBClipping
+  m: description
+  m: encodeWithCoder:
+  m: initWithCoder:
+  m: writableTypesForPasteboard:
+  m: pasteboardPropertyListForType:
+  m: init
+  m: .cxx_destruct
+  m: delegate
+  m: clippingItems
+  m: app
+  m: window
+  m: families
+  m: date
+  m: infoString
+  m: uid
+  m: backgroundStyle
+  m: backgroundColor
+  m: hasCalculatedBackgroundColor
+  m: iconCache
+  m: thumbnail_size
+  m: thumbnail
+  m: url
+  m: websiteTitle
+  m: shouldRefetchWebsiteTitle
+  m: _cachedTimeAgoExpiry
+  m: _shortenedAttributedString
+  m: _attributedString
+  m: _shortenedString
+  m: _string
+  m: _image
+  m: _cachedFilePaths
+  m: (0x100921550)
+  m: (0x100925770)
+  m: (0x10091f890)
+  m: (0x1009259c8)
+  m: (0x100922cf8)
+  m: (0x100921e68)
+  m: (0x100924cc8)
+  m: _cachedTimeAgo
+
+=== _TtC5Pasta13ProManagerCat
+  m: init
+  m: purchases:receivedUpdatedCustomerInfo:
+  m: .cxx_destruct
+  m: apiKey
+  m: price
+  m: packages
+  m: (0x100921e68)
+  m: (0x100922f40)
+  m: (0x100924cc8)
+  m: __objc_empty_cache
+
+=== _TtC5Pasta13WBClippingSet
+  m: init
+  m: .cxx_destruct
+  m: name
+  m: _swift_deletedMethodError
+  m: clippings
+  m: filteredSearchTerms
+  m: __objc_empty_cache
+  m: filteredType
+  m: filteredAppsWithClippings
+  m: filteredTypesWithClippings
+  m: delegate
+  m: pendingUIDs
+  m: (0x100921e68)
+  m: (0x100924cc8)
+  m: uid
+  m: filteredApp
+
+=== _TtC5Pasta20WBClippingCollection
+  m: init
+  m: (0x100921e68)
+
+=== _TtC5Pasta11WBTextField
+  m: initWithFrame:
+  m: initWithCoder:
+  m: (0x100921ff0)
+  m: (0x10091f890)
+
+=== _TtC5Pasta25TextPreviewViewController
+  m: textField
+  m: setTextField:
+  m: wellView
+  m: setWellView:
+  m: scrollView
+  m: setScrollView:
+  m: clipView
+  m: setClipView:
+  m: scrollViewView
+  m: setScrollViewView:
+  m: leftConstraint
+  m: setLeftConstraint:
+  m: rightConstraint
+  m: setRightConstraint:
+  m: topConstraint
+  m: setTopConstraint:
+  m: bottomConstraint
+  m: setBottomConstraint:
+  m: widthConstraint
+  m: setWidthConstraint:
+  m: viewDidLoad
+  m: viewDidAppear
+  m: dealloc
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: backgroundColorObserver
+  m: clipping
+  m: (0x1009247f8)
+  m: (0x1009259d0)
+  m: (0x1009258f0)
+  m: (0x1009258f8)
+  m: (0x1009259d8)
+  m: (0x1009259e0)
+  m: (0x1009259e8)
+  m: (0x1009259f0)
+  m: (0x1009259f8)
+  m: (0x100925a00)
+  m: (0x100925a08)
+  m: (0x100925a10)
+  m: (0x100925a18)
+  m: (0x100925a20)
+  m: (0x100925a28)
+  m: (0x100925a30)
+  m: (0x100925a38)
+  m: (0x100925a40)
+  m: (0x100925a48)
+  m: (0x100925a50)
+  m: (0x10091f918)
+  m: (0x100925a58)
+  m: (0x10091f850)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta10WBWellView
+  m: initWithFrame:
+  m: mainWindowKeyStatusChanged:
+  m: initWithCoder:
+  m: drawRect:
+  m: .cxx_destruct
+  m: backgroundStyle
+  m: fill
+  m: __objc_empty_cache
+  m: selected
+  m: (0x100921ff0)
+  m: (0x10091f920)
+  m: (0x10091f890)
+  m: (0x10091f8f0)
+  m: (0x100924cc8)
+  m: customColor
+  m: size
+
+=== _TtC5Pasta18PreferencesManager
+  m: init
+  m: fullColorClippings
+  m: setFullColorClippings:
+  m: anchorWindow
+  m: setAnchorWindow:
+  m: playCopiedSound
+  m: setPlayCopiedSound:
+  m: closeWindowDuringDragAndDrop
+  m: setCloseWindowDuringDragAndDrop:
+  m: closeWindowWithDefaultAction
+  m: setCloseWindowWithDefaultAction:
+  m: alwaysShowClipInfo
+  m: setAlwaysShowClipInfo:
+  m: capacity
+  m: setCapacity:
+  m: makeRestoredClipFirst
+  m: setMakeRestoredClipFirst:
+  m: panelColumns
+  m: setPanelColumns:
+  m: panelRows
+  m: setPanelRows:
+  m: sidebarWidth
+  m: setSidebarWidth:
+  m: showPanelShortcut
+  m: setShowPanelShortcut:
+  m: launchAtLogin
+  m: setLaunchAtLogin:
+  m: ignorePasswords
+  m: setIgnorePasswords:
+  m: defaultAction
+  m: setDefaultAction:
+  m: statusMenu
+  m: setStatusMenu:
+  m: resetSidebarSelectionOnInactivity
+  m: setResetSidebarSelectionOnInactivity:
+  m: resetSearchOnInactivity
+  m: setResetSearchOnInactivity:
+  m: .cxx_destruct
+  m: sharedInstance
+  m: (0x100921e68)
+  m: (0x100925a60)
+  m: (0x100925a68)
+  m: (0x100925a70)
+  m: (0x100925a78)
+  m: (0x100925a80)
+  m: (0x100925a88)
+  m: (0x100925a90)
+  m: (0x100925a98)
+  m: (0x100925aa0)
+  m: (0x100925aa8)
+  m: (0x100925ab0)
+  m: (0x100925ab8)
+  m: (0x100925ac0)
+  m: (0x100925ac8)
+  m: (0x100925ad0)
+  m: (0x100925ad8)
+  m: (0x100925ae0)
+  m: (0x100925ae8)
+  m: (0x100925af0)
+  m: (0x100925af8)
+  m: (0x100925b00)
+  m: (0x100925b08)
+  m: (0x100925b10)
+  m: (0x100925b18)
+  m: (0x100925b20)
+  m: (0x100925b28)
+  m: (0x100925b30)
+  m: (0x100925b38)
+  m: (0x100925b40)
+  m: (0x100925b48)
+  m: (0x100925b50)
+  m: (0x100925b58)
+  m: (0x100925b60)
+  m: (0x100925b68)
+  m: (0x100925b70)
+  m: (0x100925b78)
+  m: (0x100924cc8)
+  m: (0x100924278)
+
+=== _TtC5Pasta17ProViewController
+  m: header
+  m: setHeader:
+  m: headerText
+  m: setHeaderText:
+  m: upgradeButton
+  m: setUpgradeButton:
+  m: restorePurchasesButton
+  m: setRestorePurchasesButton:
+  m: featuresTitle
+  m: setFeaturesTitle:
+  m: firstFeatureTitle
+  m: setFirstFeatureTitle:
+  m: firstFeatureDescription
+  m: setFirstFeatureDescription:
+  m: secondFeatureTitle
+  m: setSecondFeatureTitle:
+  m: secondFeatureDescription
+  m: setSecondFeatureDescription:
+  m: thirdFeatureTitle
+  m: setThirdFeatureTitle:
+  m: thirdFeatureDescription
+  m: setThirdFeatureDescription:
+  m: thankYouView
+  m: setThankYouView:
+  m: thankYouTitle
+  m: setThankYouTitle:
+  m: thankYouDescription
+  m: setThankYouDescription:
+  m: closeButton
+  m: setCloseButton:
+  m: upgradeProgessIndicator
+  m: setUpgradeProgessIndicator:
+  m: restorePurchasesProgressIndicator
+  m: setRestorePurchasesProgressIndicator:
+  m: viewDidLayout
+  m: viewDidLoad
+  m: sayThanks
+  m: closeWindow:
+  m: getPremium:
+  m: restorePurchases:
+  m: restoreButtons
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: __objc_empty_cache
+  m: (0x100921cf0)
+  m: (0x100925b80)
+  m: (0x100925b88)
+  m: (0x100925b90)
+  m: (0x100925b98)
+  m: (0x100925ba0)
+  m: (0x100925ba8)
+  m: (0x100925bb0)
+  m: (0x100925bb8)
+  m: (0x100925bc0)
+  m: (0x100925bc8)
+  m: (0x100925bd0)
+  m: (0x100925bd8)
+  m: (0x100925be0)
+  m: (0x100925be8)
+  m: (0x100925bf0)
+  m: (0x100925bf8)
+  m: (0x100925c00)
+  m: (0x100925c08)
+  m: (0x100925c10)
+  m: (0x100925c18)
+  m: (0x100925c20)
+  m: (0x100925c28)
+  m: (0x100925c30)
+  m: (0x100925c38)
+  m: (0x100925c40)
+  m: (0x100925c48)
+  m: (0x100925c50)
+  m: (0x100925c58)
+  m: (0x100925c60)
+  m: (0x100925c68)
+  m: (0x100925c70)
+  m: (0x100925c78)
+  m: (0x100925c80)
+  m: (0x100925c88)
+  m: (0x10091f918)
+  m: (0x10091f928)
+  m: (0x100925c90)
+  m: (0x100925c98)
+  m: (0x100925ca0)
+  m: (0x10091f930)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta14WBTableRowView
+  m: initWithFrame:
+  m: initWithCoder:
+  m: (0x100921ff0)
+  m: (0x10091f890)
+
+=== _TtC5Pasta12Reachability
+
+=== _TtC5Pasta22WBTransparentImageView
+  m: drawRect:
+  m: mouseDownCanMoveWindow
+  m: initWithFrame:
+  m: initWithCoder:
+  m: (0x10091f8f0)
+  m: (0x1009259a0)
+  m: (0x100921ff0)
+  m: (0x10091f890)
+
+=== _TtC5Pasta22FileCollectionViewItem
+  m: fileNameFieldBottomConstraint
+  m: setFileNameFieldBottomConstraint:
+  m: fileNameField
+  m: setFileNameField:
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: (0x100925ca8)
+  m: (0x100925cb0)
+  m: (0x100925cb8)
+  m: (0x100925cc0)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta20TimePeriodCollection
+
+=== _TtC5Pasta18PasteHelperManager
+  m: init
+  m: performPasteCallback
+  m: .cxx_destruct
+  m: pasteCallback
+  m: launchCallback
+  m: (0x100921e68)
+  m: (0x10091f948)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta10StatusMenu
+  m: initWithTitle:
+  m: initWithCoder:
+  m: updateMenuTitles
+  m: pinWindow
+  m: preferences
+  m: about
+  m: help
+  m: appStoreRate
+  m: clear
+  m: quit
+  m: pauseResume
+  m: toggleSidebar
+  m: .cxx_destruct
+  m: pauseMenuItem
+  m: clearMenuItem
+  m: pinWindowMenuItem
+  m: prefsMenuItem
+  m: quitMenuItem
+  m: toggleSidebarMenuItem
+  m: aboutMenuItem
+  m: helpMenuItem
+  m: appStoreRateMenuItem
+  m: (0x100922260)
+  m: (0x10091f890)
+  m: (0x10091f990)
+  m: (0x10091f958)
+  m: (0x10091f960)
+  m: (0x10091f978)
+  m: (0x10091f980)
+  m: (0x10091f988)
+  m: (0x100920f48)
+  m: (0x10091f968)
+  m: (0x10091f950)
+  m: (0x10091f970)
+  m: (0x100924cc8)
+  m: __objc_empty_cache
+
+=== _TtC5Pasta15ShortcutManager
+  m: init
+  m: hotKeyAction:
+  m: applicationDidActivateUsingHotkey:
+  m: haveGlobalShortcutModifierKeysBeenReleased
+  m: (0x100921e68)
+  m: (0x10091f998)
+  m: (0x10091f9a0)
+
+=== _TtC5Pasta11WBSplitView
+  m: drawDividerInRect:
+  m: mouseDownCanMoveWindow
+  m: initWithFrame:
+  m: initWithCoder:
+  m: (0x10091f9a8)
+  m: (0x1009259a0)
+  m: (0x100921ff0)
+  m: (0x10091f890)
+
+=== _TtC5Pasta5WBApp
+  m: encodeWithCoder:
+  m: initWithCoder:
+  m: description
+  m: isEqual:
+  m: init
+  m: .cxx_destruct
+  m: name
+  m: bundleId
+  m: path
+  m: _icon
+  m: (0x100925770)
+  m: (0x10091f890)
+  m: (0x100921550)
+  m: (0x100922458)
+  m: (0x100921e68)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta23ColorCollectionViewItem
+  m: swatchView
+  m: setSwatchView:
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: (0x100925cc8)
+  m: (0x100925cd0)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta10WBIconView
+  m: mouseDownCanMoveWindow
+  m: initWithFrame:
+  m: initWithCoder:
+  m: (0x1009259a0)
+  m: (0x100921ff0)
+  m: (0x10091f890)
+
+=== _TtC5Pasta14WBClippingSets
+  m: init
+  m: didUpdateSet:
+  m: removeOrphanClippingFiles
+  m: .cxx_destruct
+  m: history
+  m: favorites
+  m: collections
+  m: collectionsUserDefaults
+  m: historyUserDefaults
+  m: favoritesUserDefaults
+  m: (0x100921e68)
+  m: (0x10091f9b0)
+  m: (0x10091f9b8)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta14WBPaddedButton
+  m: horizontalPadding
+  m: setHorizontalPadding:
+  m: verticalPadding
+  m: setVerticalPadding:
+  m: intrinsicContentSize
+  m: initWithFrame:
+  m: initWithCoder:
+  m: (0x100925cd8)
+  m: (0x100925ce0)
+  m: (0x100925ce8)
+  m: (0x100925cf0)
+  m: (0x1009223d0)
+  m: (0x100921ff0)
+  m: (0x10091f890)
+
+=== _TtC5Pasta24EmptyStateViewController
+  m: imagerView
+  m: setImagerView:
+  m: titleField
+  m: setTitleField:
+  m: subtitleField
+  m: setSubtitleField:
+  m: viewDidLoad
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: (0x100925cf8)
+  m: (0x100925d00)
+  m: (0x100925d08)
+  m: (0x100925d10)
+  m: (0x100925d18)
+  m: (0x100925d20)
+  m: (0x10091f918)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta20WBHistoryClippingSet
+  m: init
+  m: (0x100921e68)
+
+=== _TtC5Pasta13WBOutlineView
+  m: mouseDownCanMoveWindow
+  m: cancelOperation:
+  m: frameOfCellAtColumn:row:
+  m: keyDown:
+  m: initWithFrame:
+  m: initWithCoder:
+  m: (0x1009259a0)
+  m: (0x10091fab0)
+  m: (0x10091f9c0)
+  m: (0x10091f8e0)
+  m: (0x100921ff0)
+  m: (0x10091f890)
+
+=== _TtC5Pasta15TimePeriodGroup
+  m: periods
+  m: _beginning
+  m: _end
+
+=== _TtC5Pasta24WebPreviewViewController
+  m: webView:didReceiveTitle:forFrame:
+  m: webView:didFinishLoadForFrame:
+  m: fileNameLabel
+  m: setFileNameLabel:
+  m: openButton
+  m: setOpenButton:
+  m: webView
+  m: setWebView:
+  m: progressIndicator
+  m: setProgressIndicator:
+  m: viewDidLoad
+  m: viewWillDisappear
+  m: openInBrowser:
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: clipping
+  m: previewView
+  m: currentFileIndex
+  m: (0x100924cd0)
+  m: (0x100924cd8)
+  m: (0x100924ce0)
+  m: (0x100924ce8)
+  m: (0x100924cf0)
+  m: (0x100924cf8)
+  m: (0x100924d00)
+  m: (0x100924d08)
+  m: (0x100924d10)
+  m: (0x100924d18)
+  m: (0x10091f918)
+  m: (0x10091fac8)
+  m: (0x100924d20)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta16WebsiteInspector
+  m: URLSession:dataTask:didReceiveResponse:completionHandler:
+  m: URLSession:task:didCompleteWithError:
+  m: URLSession:dataTask:didReceiveData:
+  m: init
+  m: .cxx_destruct
+  m: delegate
+  m: url
+  m: data
+  m: callback
+  m: title
+  m: (0x100925d28)
+  m: (0x100925d30)
+  m: (0x100925d38)
+  m: (0x100921e68)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta22TextCollectionViewItem
+  m: prepareForReuse
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: backgroundColorObserver
+  m: (0x10091f9c8)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+  m: isRevealingPassword
+
+=== _TtC5Pasta15KeychainWrapper
+  m: serviceName
+  m: accessGroup
+
+=== _TtC5Pasta30AcknowledgementsViewController
+  m: acknowledgementsTextView
+  m: setAcknowledgementsTextView:
+  m: viewDidLoad
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: (0x100925d40)
+  m: (0x100925d48)
+  m: (0x10091f918)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta17WBWellViewOverlay
+  m: drawRect:
+  m: initWithFrame:
+  m: initWithCoder:
+  m: style
+  m: __objc_empty_cache
+  m: (0x10091f8f0)
+  m: (0x100921ff0)
+  m: (0x10091f890)
+  m: selected
+
+=== _TtC5Pasta26ImagePreviewViewController
+  m: imageView
+  m: setImageView:
+  m: leftConstraint
+  m: setLeftConstraint:
+  m: rightConstraint
+  m: setRightConstraint:
+  m: topConstraint
+  m: setTopConstraint:
+  m: bottomConstraint
+  m: setBottomConstraint:
+  m: viewDidLoad
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: clipping
+  m: (0x100921dc8)
+  m: (0x100925d50)
+  m: (0x100925a08)
+  m: (0x100925a10)
+  m: (0x100925a18)
+  m: (0x100925a20)
+  m: (0x100925a28)
+  m: (0x100925a30)
+  m: (0x100925a38)
+  m: (0x100925a40)
+  m: (0x10091f918)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+  m: __objc_empty_cache
+
+=== _TtC5Pasta12WBSwatchView
+  m: drawRect:
+  m: initWithFrame:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: _innerShadowStyle
+  m: (0x10091f8f0)
+  m: (0x100921ff0)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+  m: _color
+
+=== _TtC5Pasta21WebCollectionViewItem
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: (0x100922128)
+  m: (0x10091f890)
+
+=== _TtC5Pasta18WBWindowController
+  m: windowDidLoad
+  m: initWithWindow:
+  m: initWithCoder:
+  m: (0x10091f8f8)
+  m: (0x100922338)
+  m: (0x10091f890)
+
+=== _TtC5Pasta25UnknownCollectionViewItem
+  m: appImage
+  m: setAppImage:
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: __objc_empty_cache
+  m: (0x100925d58)
+  m: (0x100925d60)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta14ViewController
+  m: menuNeedsUpdate:
+  m: splitView:canCollapseSubview:
+  m: splitViewDidResizeSubviews:
+  m: outlineViewSelectionDidChange:
+  m: outlineView:shouldSelectItem:
+  m: outlineView:rowViewForItem:
+  m: outlineView:viewForTableColumn:item:
+  m: outlineView:isGroupItem:
+  m: outlineView:shouldShowOutlineCellForItem:
+  m: outlineView:numberOfChildrenOfItem:
+  m: outlineView:child:ofItem:
+  m: outlineView:isItemExpandable:
+  m: outlineView:validateDrop:proposedItem:proposedChildIndex:
+  m: outlineView:acceptDrop:item:childIndex:
+  m: outlineView:pasteboardWriterForItem:
+  m: editCollectionName:
+  m: collectionView:didSelectItemsAtIndexPaths:
+  m: collectionView:didDeselectItemsAtIndexPaths:
+  m: collectionView:canDragItemsAtIndexes:withEvent:
+  m: collectionView:validateDrop:proposedIndexPath:dropOperation:
+  m: collectionView:draggingSession:willBeginAtPoint:forItemsAtIndexPaths:
+  m: collectionView:draggingSession:endedAtPoint:dragOperation:
+  m: collectionView:acceptDrop:indexPath:dropOperation:
+  m: collectionView:pasteboardWriterForItemAtIndex:
+  m: collectionView:numberOfItemsInSection:
+  m: collectionView:itemForRepresentedObjectAtIndexPath:
+  m: collectionView
+  m: setCollectionView:
+  m: searchField
+  m: setSearchField:
+  m: settingsButton
+  m: setSettingsButton:
+  m: anchorButton
+  m: setAnchorButton:
+  m: sidebarButton
+  m: setSidebarButton:
+  m: newCollectionButton
+  m: setNewCollectionButton:
+  m: statusLabel
+  m: setStatusLabel:
+  m: searchFieldTrailing
+  m: setSearchFieldTrailing:
+  m: collectionScrollView
+  m: setCollectionScrollView:
+  m: toolbarBackground
+  m: setToolbarBackground:
+  m: sourceView
+  m: setSourceView:
+  m: proButton
+  m: setProButton:
+  m: proButtonWidthConstraint
+  m: setProButtonWidthConstraint:
+  m: proButtonLeadingConstraint
+  m: setProButtonLeadingConstraint:
+  m: splitView
+  m: setSplitView:
+  m: splitViewLeft
+  m: setSplitViewLeft:
+  m: splitViewRight
+  m: setSplitViewRight:
+  m: emptyStateView
+  m: setEmptyStateView:
+  m: sidebarScrollView
+  m: setSidebarScrollView:
+  m: visualEffectView
+  m: setVisualEffectView:
+  m: viewDidLoad
+  m: viewWillDisappear
+  m: refreshProInterfaceElements
+  m: anchorWindow:
+  m: displaySettingsMenu:
+  m: frameDidChange:
+  m: didLiveScroll:
+  m: mainWindowDidBecomeKey:
+  m: mainWindowDidResignKey:
+  m: applicationDidActivateUsingHotkey:
+  m: reloadCollectionView
+  m: refreshDates
+  m: receivingAppReadyToPaste:
+  m: paste
+  m: quickLookSelection:
+  m: performSearch
+  m: controlTextDidChange:
+  m: control:textView:doCommandBySelector:
+  m: validateMenuItem:
+  m: addToFavorites:
+  m: undo:
+  m: redo:
+  m: copy:
+  m: copyAsPlain:
+  m: cut:
+  m: paste:
+  m: pasteAsPlain:
+  m: addRow:
+  m: addColumn:
+  m: removeRow:
+  m: removeColumn:
+  m: newCollection:
+  m: deleteCollection:
+  m: pauseResume:
+  m: showHistory:
+  m: showFavorites:
+  m: find:
+  m: delete:
+  m: open:
+  m: showInFinder:
+  m: openPreferences:
+  m: openProWindow:
+  m: toggleSidebar:
+  m: togglePinWindow:
+  m: centerWindow:
+  m: performClose:
+  m: pasteboardWatcherDidCopyDuplicate:
+  m: pasteboardWatcherDidAddCippingToHistory:
+  m: copyAtIndex:
+  m: flagsChanged:
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: timer
+  m: tempPasteboard
+  m: sidebarInactivityTimer
+  m: searchInactivityTimer
+  m: __objc_empty_cache
+  m: _swift_deletedMethodError
+  m: sidebarItems
+  m: displayedClippingSet
+  m: shouldPaste
+  m: shouldRestoreAfterPasting
+  m: collectionViewDraggingItems
+  m: (0x100924d28)
+  m: (0x100924d30)
+  m: (0x100924d38)
+  m: (0x100924d40)
+  m: (0x100924d48)
+  m: (0x100924d50)
+  m: (0x100924d58)
+  m: (0x100924d60)
+  m: (0x100924d68)
+  m: (0x100924d70)
+  m: (0x100924d78)
+  m: (0x100924d80)
+  m: (0x100924d88)
+  m: (0x100924d90)
+  m: (0x100924d98)
+  m: (0x10091f908)
+  m: (0x100924da0)
+  m: (0x100924da8)
+  m: (0x100924db0)
+  m: (0x100924db8)
+  m: (0x100924dc0)
+  m: (0x100924dc8)
+  m: (0x100924dd0)
+  m: (0x100924dd8)
+  m: (0x100924de0)
+  m: (0x100924de8)
+  m: (0x100921000)
+  m: (0x100924df0)
+  m: (0x100924df8)
+  m: (0x100924e00)
+  m: (0x100924e08)
+  m: (0x100924e10)
+  m: (0x100924e18)
+  m: (0x100924e20)
+  m: (0x100924e28)
+  m: (0x100924e30)
+  m: (0x100924e38)
+  m: (0x100924e40)
+  m: (0x100924e48)
+  m: (0x100924e50)
+  m: (0x100924e58)
+  m: (0x100924e60)
+  m: (0x100924e68)
+  m: (0x100924e70)
+  m: (0x100924e78)
+  m: (0x100924e80)
+  m: (0x100924e88)
+  m: (0x100924e90)
+  m: (0x100924e98)
+  m: (0x100924ea0)
+  m: (0x100924ea8)
+  m: (0x100924eb0)
+  m: (0x100924eb8)
+  m: (0x100924ec0)
+  m: (0x100924ec8)
+  m: (0x100924ed0)
+  m: (0x100924ed8)
+  m: (0x100924ee0)
+  m: (0x100924ee8)
+  m: (0x100924ef0)
+  m: (0x100924ef8)
+  m: (0x100924f00)
+  m: (0x100924f08)
+  m: (0x100924f10)
+  m: (0x100924f18)
+  m: (0x100924f20)
+  m: (0x10091f918)
+  m: (0x10091fac8)
+  m: (0x10091faa8)
+  m: (0x100924f28)
+  m: (0x100924f30)
+  m: (0x10091fa90)
+  m: (0x10091fa88)
+  m: (0x10091fa70)
+  m: (0x10091fa78)
+  m: (0x10091f9a0)
+  m: (0x10091fa80)
+  m: (0x10091fad0)
+  m: (0x10091fad8)
+  m: (0x100924f38)
+  m: (0x10091f8c8)
+  m: (0x10091fa68)
+  m: (0x100924f40)
+  m: (0x100924f48)
+  m: (0x100924f50)
+  m: (0x10091f878)
+  m: (0x10091fa58)
+  m: (0x10091fa50)
+  m: (0x10091f870)
+  m: (0x10091f9d8)
+  m: (0x10091f868)
+  m: (0x10091f888)
+  m: (0x10091f9d0)
+  m: (0x10091fa38)
+  m: (0x10091fa30)
+  m: (0x10091fa40)
+  m: (0x10091fa48)
+  m: (0x10091f9e0)
+  m: (0x10091f910)
+  m: (0x10091fa20)
+  m: (0x10091fa08)
+  m: (0x10091fa00)
+  m: (0x10091fa60)
+  m: (0x10091f880)
+  m: (0x10091f938)
+  m: (0x10091f940)
+  m: (0x10091fa28)
+  m: (0x100924f58)
+  m: (0x10091fa10)
+  m: (0x10091f9f8)
+  m: (0x10091f9f0)
+  m: (0x10091f9e8)
+  m: (0x10091faa0)
+  m: (0x10091fa98)
+  m: (0x10091fa18)
+  m: (0x100921ad0)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+  m: emptyStateViewController
+
+=== _TtC5Pasta25FilePreviewViewController
+  m: containerView
+  m: setContainerView:
+  m: fileNameLabel
+  m: setFileNameLabel:
+  m: previousButton
+  m: setPreviousButton:
+  m: nextButton
+  m: setNextButton:
+  m: openButton
+  m: setOpenButton:
+  m: missingFileImageView
+  m: setMissingFileImageView:
+  m: viewDidLoad
+  m: viewDidDisappear
+  m: goToPreviousFile:
+  m: goToNextFile:
+  m: openFile:
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: clipping
+  m: bookmarksAccessed
+  m: previewView
+  m: currentFileIndex
+  m: (0x100925d68)
+  m: (0x100925d70)
+  m: (0x100924ce0)
+  m: (0x100924ce8)
+  m: (0x100925d78)
+  m: (0x100925d80)
+  m: (0x100925d88)
+  m: (0x100925d90)
+  m: (0x100924cf0)
+  m: (0x100924cf8)
+  m: (0x100925d98)
+  m: (0x100925da0)
+  m: (0x10091f918)
+  m: (0x10091f8a0)
+  m: (0x100925da8)
+  m: (0x100925db0)
+  m: (0x100925db8)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta17WBFilePreviewView
+  m: acceptsFirstResponder
+  m: initWithFrame:style:
+  m: initWithFrame:
+  m: initWithCoder:
+  m: (0x100925dc0)
+  m: (0x10091fae0)
+  m: (0x100921ff0)
+  m: (0x10091f890)
+
+=== _TtC5Pasta15FilePreviewItem
+  m: previewItemURL
+  m: setPreviewItemURL:
+  m: previewItemTitle
+  m: setPreviewItemTitle:
+  m: init
+  m: .cxx_destruct
+  m: (0x100925dc8)
+  m: (0x100925dd0)
+  m: (0x100925dd8)
+  m: (0x100925de0)
+  m: (0x100921e68)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta10WBClipFile
+  m: initWithCoder:
+  m: (0x10091f890)
+
+=== _TtC5Pasta14WBClippingFile
+  m: encodeWithCoder:
+  m: initWithCoder:
+  m: init
+  m: .cxx_destruct
+  m: clipping
+  m: (0x100925770)
+  m: (0x10091f890)
+  m: (0x100921e68)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta16WBPasteboardItem
+  m: init
+  m: initWithPasteboardPropertyList:ofType:
+  m: initWithCoder:
+  m: (0x100921e68)
+  m: (0x10091fae8)
+  m: (0x10091f890)
+
+=== _TtC5Pasta14WBClippingItem
+  m: init
+  m: initWithPasteboardPropertyList:ofType:
+  m: description
+  m: encodeWithCoder:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: clipping
+  m: bookmarkData
+  m: (0x100921e68)
+  m: (0x10091fae8)
+  m: (0x100921550)
+  m: (0x100925770)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta11AppDelegate
+  m: windowWillClose:
+  m: applicationDidFinishLaunching:
+  m: applicationWillTerminate:
+  m: openPreferences:
+  m: statusMenuAction:
+  m: updateMenuIcon
+  m: init
+  m: .cxx_destruct
+  m: __objc_empty_cache
+  m: aboutWindow
+  m: onboardingWindow
+  m: onboardingWindowController
+  m: mainViewController
+  m: statusItem
+  m: statusMenu
+  m: justLaunched
+  m: hasCompletedOnboardingKey
+  m: hasCompletedInitialSetupKey
+  m: (0x100924f60)
+  m: (0x100924f68)
+  m: (0x100924f70)
+  m: (0x10091fa28)
+  m: (0x10091faf0)
+  m: (0x10091faf8)
+  m: (0x100921e68)
+  m: (0x100924cc8)
+  m: mainWindow
+  m: proWindow
+  m: preferencesWindow
+  m: preferencesWindowController
+  m: aboutWindowController
+  m: proWindowController
+
+=== _TtC5Pasta22FileDragViewController
+  m: imageView
+  m: setImageView:
+  m: labelField
+  m: setLabelField:
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: viewDidLoad
+  m: .cxx_destruct
+  m: clipping
+  m: (0x100921dc8)
+  m: (0x100925d50)
+  m: (0x100925de8)
+  m: (0x100925df0)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x10091f918)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta17WBSearchFieldCell
+  m: drawingRectForBounds:
+  m: selectWithFrame:inView:editor:delegate:start:length:
+  m: editWithFrame:inView:editor:delegate:event:
+  m: initTextCell:
+  m: initWithCoder:
+  m: editing
+  m: selected
+  m: (0x100921750)
+  m: (0x10091fb10)
+  m: (0x10091fb08)
+  m: (0x10091fb00)
+  m: (0x10091f890)
+
+=== _TtC5Pasta10TimePeriod
+  m: beginning
+  m: end
+
+=== _TtC5Pasta27FullColorCollectionViewItem
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: (0x100922128)
+  m: (0x10091f890)
+
+=== _TtC5Pasta19AboutViewController
+  m: iconImageView
+  m: setIconImageView:
+  m: appNameLabel
+  m: setAppNameLabel:
+  m: versionLabel
+  m: setVersionLabel:
+  m: copyrightLabel
+  m: setCopyrightLabel:
+  m: acknowledgementsButton
+  m: setAcknowledgementsButton:
+  m: showAcknowledgements:
+  m: viewDidLoad
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: .cxx_destruct
+  m: (0x100925df8)
+  m: (0x100925e00)
+  m: (0x100925e08)
+  m: (0x100925e10)
+  m: (0x100925e18)
+  m: (0x100925e20)
+  m: (0x100925e28)
+  m: (0x100925e30)
+  m: (0x100925e38)
+  m: (0x100925e40)
+  m: (0x100925e48)
+  m: (0x10091f918)
+  m: (0x100922128)
+  m: (0x10091f890)
+  m: (0x100924cc8)
+  m: __objc_empty_cache
+
+=== _TtC5Pasta13WBSearchField
+  m: initWithCoder:
+  m: clear
+  m: controlTextDidChange:
+  m: drawRect:
+  m: flagsChanged:
+  m: mouseDownCanMoveWindow
+  m: initWithFrame:
+  m: .cxx_destruct
+  m: timer
+  m: backgroundView
+  m: previousResponder
+  m: clearButton
+  m: (0x10091f890)
+  m: (0x100920f48)
+  m: (0x100924f40)
+  m: (0x10091f8f0)
+  m: (0x100921ad0)
+  m: (0x1009259a0)
+  m: (0x100921ff0)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta23EmailCollectionViewItem
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: (0x100922128)
+  m: (0x10091f890)
+
+=== _TtC5Pasta15TimePeriodChain
+
+=== _TtC5Pasta12StatsManager
+  m: init
+  m: .cxx_destruct
+  m: userDefaults
+  m: (0x100921e68)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta19WBPasteboardWatcher
+  m: init
+  m: checkPasteboard
+  m: .cxx_destruct
+  m: delegate
+  m: timer
+  m: changeCount
+  m: typeCount
+  m: latestPasteboardItem
+  m: process
+  m: isWatching
+  m: isProcessing
+  m: (0x100921e68)
+  m: (0x10091fb18)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta23WBCenteredTextFieldCell
+  m: drawingRectForBounds:
+  m: initTextCell:
+  m: initWithCoder:
+  m: (0x100921750)
+  m: (0x10091fb00)
+  m: (0x10091f890)
+
+=== _TtC5Pasta11AboutWindow
+  m: initWithContentRect:styleMask:backing:defer:
+  m: (0x100921f20)
+
+=== _TtC5Pasta23ImageCollectionViewItem
+  m: initWithNibName:bundle:
+  m: initWithCoder:
+  m: (0x100922128)
+  m: (0x10091f890)
+
+=== _TtC5Pasta9Constants
+
+=== _TtC5Pasta13ScriptManager
+  m: init
+  m: performPasteCallback
+  m: .cxx_destruct
+  m: pasteCallback
+  m: callbackTimer
+  m: (0x100921e68)
+  m: (0x10091f948)
+  m: (0x100924cc8)
+
+=== _TtC5Pasta5Regex
+  m: internalExpression
+  m: pattern
+  m: groups
+
+=== _TtC5PastaP33_531AB32C29BEA3D9A09FC773ED5CFAB519ResourceBundleClass

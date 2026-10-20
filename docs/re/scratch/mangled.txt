@@ -1,0 +1,8 @@
+$s5Pasta18TimePeriodProtocolP
+$s5Pasta18WBClippingDelegateP
+$s5Pasta21WBClippingSetDelegateP
+$s5Pasta23_ACResourceInitProtocolP
+$s5Pasta24WebsiteInspectorDelegateP
+$s5Pasta25KeychainAttrRepresentableP
+$s5Pasta27WBPasteboardWatcherDelegateP
+$s5Pasta28WBCollectionViewItemDelegateP
