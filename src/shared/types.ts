@@ -17,6 +17,9 @@ export interface Clipping {
   favorite: boolean
   collectionId: number | null
   hash: string
+  sensitive: boolean
+  blobPath: string | null
+  contentPreview: string | null
 }
 
 export interface NewClipping {
@@ -25,12 +28,65 @@ export interface NewClipping {
   sourceApp?: string | null
   windowTitle?: string | null
   hash: string
+  sensitive?: boolean
+  blobPath?: string | null
+  contentPreview?: string | null
+}
+
+export interface ClippingFilter {
+  favoritesOnly?: boolean
+  sourceApp?: string
+  type?: ClippingType | 'sensitive'
+  collectionId?: number
+  from?: number
+  to?: number
+  limit?: number
+}
+
+export interface AppFacet {
+  name: string
+  count: number
+}
+
+export interface TypeFacet {
+  type: ClippingType | 'sensitive'
+  count: number
+}
+
+export interface CollectionWithCount extends Collection {
+  count: number
+}
+
+export type DefaultAction = 'copy' | 'paste' | 'copyAndPaste'
+
+export interface MarpicSettings {
+  historyLimit: number
+  historyDays: number
+  ignorePasswords: boolean
+  playCopiedSound: boolean
+  gridRows: number
+  gridColumns: number
+  defaultAction: DefaultAction
+  pinned: boolean
 }
 
 export interface Collection {
   id: number
   name: string
   createdAt: number
+}
+
+export interface OverlayCapture {
+  displayId: number
+  dataUrl: string
+  width: number
+  height: number
+  scaleFactor: number
+}
+
+export interface ScreenshotSave {
+  dataUrl: string
+  suggestedName?: string
 }
 
 export interface MarpicApi {
@@ -40,4 +96,25 @@ export interface MarpicApi {
   toggleFavorite: (id: number) => Promise<Clipping | null>
   startScreenshot: () => Promise<void>
   closeOverlays: () => Promise<void>
+  getOverlayCapture: (displayId: number) => Promise<OverlayCapture | null>
+  saveScreenshot: (payload: ScreenshotSave) => Promise<string | null>
+  copyScreenshot: (dataUrl: string) => Promise<void>
+  printScreenshot: (dataUrl: string) => Promise<void>
+  listClippingsFiltered: (filter: ClippingFilter) => Promise<Clipping[]>
+  copyClipping: (id: number, asPlainText?: boolean) => Promise<void>
+  clearClippings: () => Promise<void>
+  getClippingBlob: (id: number) => Promise<string | null>
+  listApps: () => Promise<AppFacet[]>
+  listTypes: () => Promise<TypeFacet[]>
+  listCollections: () => Promise<CollectionWithCount[]>
+  createCollection: (name: string) => Promise<Collection>
+  renameCollection: (id: number, name: string) => Promise<void>
+  deleteCollection: (id: number) => Promise<void>
+  assignToCollection: (clippingId: number, collectionId: number | null) => Promise<void>
+  getSettings: () => Promise<MarpicSettings>
+  setSetting: <K extends keyof MarpicSettings>(key: K, value: MarpicSettings[K]) => Promise<void>
+  setWatcherPaused: (paused: boolean) => Promise<void>
+  isWatcherPaused: () => Promise<boolean>
+  hideHistory: () => Promise<void>
+  onClippingsChanged: (callback: () => void) => () => void
 }

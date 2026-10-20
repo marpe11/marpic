@@ -1,6 +1,6 @@
 import { app, dialog, Menu, nativeImage, Tray } from 'electron'
+import { startScreenshotCapture } from './screenshot'
 import { showHistoryWindow } from './windows/historyWindow'
-import { openOverlays } from './windows/overlayWindows'
 
 export interface TrayActions {
   isPaused: () => boolean
@@ -35,7 +35,9 @@ export function createTray(actions: TrayActions): Tray {
       },
       {
         label: 'Take Screenshot',
-        click: () => openOverlays()
+        click: () => {
+          void startScreenshotCapture()
+        }
       },
       { type: 'separator' },
       {
@@ -48,7 +50,10 @@ export function createTray(actions: TrayActions): Tray {
       {
         label: 'Preferences…',
         click: () => {
-          // TODO: preferences window
+          // Stub: no dedicated preferences window yet — open the history window,
+          // where grid/pin settings are already exposed.
+          console.log('[tray] Preferences requested (stub: opening history window)')
+          showHistoryWindow()
         }
       },
       { type: 'separator' },

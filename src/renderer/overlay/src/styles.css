@@ -10,6 +10,13 @@ body,
   height: 100%;
   overflow: hidden;
   background: transparent;
+  user-select: none;
+}
+
+.overlay-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
 }
 
 .overlay-canvas {
@@ -17,4 +24,107 @@ body,
   width: 100vw;
   height: 100vh;
   cursor: crosshair;
+}
+
+.toolbar {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(24, 24, 27, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  z-index: 10;
+}
+
+.draw-toolbar {
+  flex-direction: column;
+}
+
+.actions-toolbar {
+  flex-direction: row;
+  align-items: center;
+}
+
+.tool-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #e4e4e7;
+  cursor: pointer;
+}
+
+.tool-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tool-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.tool-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.color-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.color-btn input[type='color'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #e4e4e7;
+  font: 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.action-btn kbd {
+  font: 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #a1a1aa;
+}
+
+.text-field {
+  position: absolute;
+  z-index: 20;
+  cursor: grab;
+}
+
+.text-field:active {
+  cursor: grabbing;
+}
+
+.text-field input {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 2px;
+  outline: none;
+  padding: 2px 4px;
+  min-width: 120px;
 }

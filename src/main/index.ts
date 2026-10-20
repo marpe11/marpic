@@ -1,11 +1,12 @@
 import { app } from 'electron'
-import { ClipboardWatcher } from './clipboard/watcher'
+import { ClipboardManager, initClipboardManager } from './clipboard/manager'
 import { registerIpcHandlers } from './ipc'
+import { registerScreenshotIpc, startScreenshotCapture } from './screenshot'
 import { registerShortcuts, unregisterShortcuts } from './shortcuts'
-import { clearHistory, initDatabase, insertClipping } from './storage/db'
+import { deleteBlob } from './storage/blobs'
+import { clearHistory, initDatabase } from './storage/db'
 import { createTray } from './tray'
-import { showHistoryWindow, toggleHistoryWindow } from './windows/historyWindow'
-import { openOverlays } from './windows/overlayWindows'
+import { broadcastClippingsChanged, showHistoryWindow, toggleHistoryWindow } from './windows/historyWindow'
 
 const gotLock = app.requestSingleInstanceLock()
 if (!gotLock) {
@@ -22,35 +23,33 @@ if (!gotLock) {
 
   app.whenReady().then(() => {
     initDatabase()
-    registerIpcHandlers()
 
-    const watcher = new ClipboardWatcher()
-    watcher.on('change', ({ types, content, hash }) => {
-      // TODO: classification, source app detection, transient filters (SPEC §2.1/2.2)
-      insertClipping({ types, content, hash })
-    })
-    watcher.start()
+    const manager: ClipboardManager = initClipboardManager()
+    registerIpcHandlers(manager)
+    registerScreenshotIpc()
+    manager.start()
 
     createTray({
-      isPaused: () => !watcher.isRunning(),
-      togglePause: () => {
-        if (watcher.isRunning()) {
-          watcher.stop()
-        } else {
-          watcher.start()
+      isPaused: () => manager.isPaused(),
+      togglePause: () => manager.setPaused(!manager.isPaused()),
+      clearHistory: () => {
+        for (const clipping of clearHistory()) {
+          deleteBlob(clipping.blobPath)
         }
-      },
-      clearHistory: () => clearHistory()
+        broadcastClippingsChanged()
+      }
     })
 
     registerShortcuts({
       toggleHistory: toggleHistoryWindow,
-      startScreenshot: openOverlays
+      startScreenshot: () => {
+        void startScreenshotCapture()
+      }
     })
 
     app.on('will-quit', () => {
       unregisterShortcuts()
-      watcher.stop()
+      manager.stop()
     })
   })
 

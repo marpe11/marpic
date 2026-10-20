@@ -4,7 +4,28 @@ export const IpcChannels = {
   ClippingsDelete: 'clippings:delete',
   ClippingsToggleFavorite: 'clippings:toggleFavorite',
   ScreenshotStart: 'screenshot:start',
-  OverlayClose: 'overlay:close'
+  OverlayClose: 'overlay:close',
+  OverlayGetCapture: 'overlay:getCapture',
+  ScreenshotSave: 'screenshot:save',
+  ScreenshotCopy: 'screenshot:copy',
+  ScreenshotPrint: 'screenshot:print',
+  ClippingsListFiltered: 'clippings:listFiltered',
+  ClippingsCopy: 'clippings:copy',
+  ClippingsClear: 'clippings:clear',
+  ClippingsGetBlob: 'clippings:getBlob',
+  ClippingsApps: 'clippings:apps',
+  ClippingsTypes: 'clippings:types',
+  CollectionsList: 'collections:list',
+  CollectionsCreate: 'collections:create',
+  CollectionsRename: 'collections:rename',
+  CollectionsDelete: 'collections:delete',
+  CollectionsAssign: 'collections:assign',
+  SettingsGet: 'settings:get',
+  SettingsSet: 'settings:set',
+  WatcherSetPaused: 'watcher:setPaused',
+  WatcherIsPaused: 'watcher:isPaused',
+  HistoryHide: 'history:hide',
+  ClippingsChanged: 'clippings:changed'
 } as const
 
 export type IpcChannel = (typeof IpcChannels)[keyof typeof IpcChannels]

@@ -1,5 +1,7 @@
 import { app, BrowserWindow, screen } from 'electron'
 import { join } from 'node:path'
+import { IpcChannels } from '../../shared/ipc-channels'
+import { getSetting } from '../storage/settings'
 
 let historyWindow: BrowserWindow | null = null
 let pinned = false
@@ -11,6 +13,19 @@ export function isPinned(): boolean {
 export function setPinned(value: boolean): void {
   pinned = value
   historyWindow?.setAlwaysOnTop(value)
+}
+
+let broadcastTimer: NodeJS.Timeout | null = null
+
+/** Notifies the history window that clipping data changed (debounced). */
+export function broadcastClippingsChanged(): void {
+  if (broadcastTimer) clearTimeout(broadcastTimer)
+  broadcastTimer = setTimeout(() => {
+    broadcastTimer = null
+    if (historyWindow && !historyWindow.isDestroyed()) {
+      historyWindow.webContents.send(IpcChannels.ClippingsChanged)
+    }
+  }, 50)
 }
 
 export function createHistoryWindow(): BrowserWindow {
@@ -33,6 +48,13 @@ export function createHistoryWindow(): BrowserWindow {
       contextIsolation: true
     }
   })
+
+  // Restore the persisted "anchor window" preference.
+  try {
+    setPinned(getSetting('pinned'))
+  } catch {
+    // settings unavailable (db not ready) — default unpinned
+  }
 
   if (process.env['ELECTRON_RENDERER_URL']) {
     historyWindow.loadURL(`${process.env['ELECTRON_RENDERER_URL']}/history/index.html`)
