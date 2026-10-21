@@ -1,4 +1,5 @@
 import { app, dialog, Menu, nativeImage, Tray } from 'electron'
+import { join } from 'node:path'
 import { startScreenshotCapture } from './screenshot'
 import { showHistoryWindow } from './windows/historyWindow'
 
@@ -8,22 +9,31 @@ export interface TrayActions {
   clearHistory: () => void
 }
 
-// 16x16 solid square rendered as a raw BGRA bitmap placeholder icon.
-function placeholderIcon(): Electron.NativeImage {
-  const size = 16
-  const buffer = Buffer.alloc(size * size * 4)
-  for (let i = 0; i < size * size; i++) {
-    const offset = i * 4
-    buffer[offset] = 0x40 // B
-    buffer[offset + 1] = 0xa8 // G
-    buffer[offset + 2] = 0xff // R
-    buffer[offset + 3] = 0xff // A
+// Dog-silhouette template icon generated from the app icon (build/trayTemplate*.png).
+function trayIcon(): Electron.NativeImage {
+  const file = app.isPackaged
+    ? join(process.resourcesPath, 'trayTemplate.png')
+    : join(app.getAppPath(), 'build', 'trayTemplate.png')
+  const image = nativeImage.createFromPath(file)
+  if (image.isEmpty()) {
+    // Fallback: 16x16 solid square rendered as a raw BGRA bitmap.
+    const size = 16
+    const buffer = Buffer.alloc(size * size * 4)
+    for (let i = 0; i < size * size; i++) {
+      const offset = i * 4
+      buffer[offset] = 0x40 // B
+      buffer[offset + 1] = 0xa8 // G
+      buffer[offset + 2] = 0xff // R
+      buffer[offset + 3] = 0xff // A
+    }
+    return nativeImage.createFromBuffer(buffer, { width: size, height: size })
   }
-  return nativeImage.createFromBuffer(buffer, { width: size, height: size })
+  if (process.platform === 'darwin') image.setTemplateImage(true)
+  return image
 }
 
 export function createTray(actions: TrayActions): Tray {
-  const tray = new Tray(placeholderIcon())
+  const tray = new Tray(trayIcon())
   tray.setToolTip('Marpic')
 
   const rebuildMenu = (): void => {
