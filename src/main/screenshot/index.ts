@@ -1,5 +1,5 @@
 import { dialog, shell, systemPreferences } from 'electron'
-import { openOverlays } from '../windows/overlayWindows'
+import { closeOverlays, openOverlays } from '../windows/overlayWindows'
 import { captureAllScreens, hasCaptures } from './capture'
 
 export { registerScreenshotIpc } from './ipc'
@@ -41,6 +41,10 @@ export async function startScreenshotCapture(): Promise<void> {
   }
 
   try {
+    // Close any previous session FIRST: closing windows clears its captures
+    // (see the 'closed' handler in overlayWindows), so capturing before this
+    // would wipe the frames we are about to serve.
+    closeOverlays()
     await captureAllScreens()
   } catch (error) {
     console.error('[screenshot] capture failed:', error)

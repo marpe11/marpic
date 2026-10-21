@@ -74,9 +74,21 @@ export function closeOverlays(): void {
     }
   }
   overlayWindows = []
-  clearCaptures()
+  // NOTE: captures are cleared by the 'closed' handler above once the last
+  // window is gone — never here, because openOverlays() calls closeOverlays()
+  // for reentrancy right AFTER a fresh captureAllScreens().
 }
 
 export function overlaysOpen(): boolean {
   return overlayWindows.length > 0
+}
+
+// Used by the save flow: overlays sit at screen-saver level, which would hide
+// a normal-level save dialog behind them. Lower them while the dialog is up.
+export function setOverlaysAlwaysOnTop(flag: boolean): void {
+  for (const win of overlayWindows) {
+    if (!win.isDestroyed()) {
+      win.setAlwaysOnTop(flag, flag ? 'screen-saver' : 'normal')
+    }
+  }
 }

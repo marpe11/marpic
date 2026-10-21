@@ -91,7 +91,9 @@ export async function saveScreenshotToDisk(
     types: ['screenshot'],
     content: result.filePath,
     sourceApp: 'Screenshot',
-    hash: sha256(buffer)
+    hash: sha256(buffer),
+    blobPath: result.filePath,
+    contentPreview: result.filePath
   })
   return result.filePath
 }
@@ -116,7 +118,9 @@ export async function copyScreenshotToClipboard(dataUrl: string): Promise<void> 
     types: ['screenshot'],
     content: filePath,
     sourceApp: 'Screenshot',
-    hash
+    hash,
+    blobPath: filePath,
+    contentPreview: filePath
   })
 }
 
