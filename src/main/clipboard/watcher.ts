@@ -177,14 +177,16 @@ export class ClipboardWatcher extends EventEmitter {
 
   private async readImage(): Promise<{ buffer: Buffer; mime: string } | null> {
     try {
-      if (!(await clipboard.has('image/png'))) return null
       const items = await clipboard.read()
       for (const item of items) {
         const imageType = item.types.find((type) => type.startsWith('image/'))
         if (!imageType) continue
-        const payload = await item.getType(imageType)
-        if (payload instanceof Blob) {
-          return { buffer: Buffer.from(await payload.arrayBuffer()), mime: imageType }
+        // Duck-typing instead of `instanceof Blob`: the payload's Blob class is
+        // not guaranteed to be the same realm's constructor.
+        const payload: unknown = await item.getType(imageType)
+        if (payload && typeof (payload as Blob).arrayBuffer === 'function') {
+          const buffer = Buffer.from(await (payload as Blob).arrayBuffer())
+          if (buffer.length > 0) return { buffer, mime: imageType }
         }
       }
     } catch {

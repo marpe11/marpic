@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS clippings (
   types TEXT NOT NULL,
   content TEXT NOT NULL,
   source_app TEXT,
-  source_icon BLOB,
+  source_icon TEXT,
   window_title TEXT,
   created_at INTEGER NOT NULL,
   favorite INTEGER NOT NULL DEFAULT 0,
@@ -50,6 +50,7 @@ interface ClippingRow {
   types: string
   content: string
   source_app: string | null
+  source_icon: string | null
   window_title: string | null
   created_at: number
   favorite: number
@@ -66,6 +67,7 @@ function rowToClipping(row: ClippingRow): Clipping {
     types: JSON.parse(row.types) as ClippingType[],
     content: row.content,
     sourceApp: row.source_app,
+    sourceIcon: row.source_icon,
     windowTitle: row.window_title,
     createdAt: row.created_at,
     favorite: row.favorite === 1,
@@ -102,6 +104,14 @@ export function initDatabase(): Database.Database {
     }
     db.pragma('user_version = 1')
   }
+  if (version < 2) {
+    // v2: source app icon (small PNG data URL) on clippings.
+    const columns = db.prepare('PRAGMA table_info(clippings)').all() as { name: string }[]
+    if (!columns.some((c) => c.name === 'source_icon')) {
+      db.exec('ALTER TABLE clippings ADD COLUMN source_icon TEXT')
+    }
+    db.pragma('user_version = 2')
+  }
   return db
 }
 
@@ -113,13 +123,14 @@ export function getDb(): Database.Database {
 export function insertClipping(clipping: NewClipping): Clipping | null {
   const stmt = getDb().prepare(
     `INSERT OR IGNORE INTO clippings
-       (types, content, source_app, window_title, created_at, hash, sensitive, blob_path, content_preview)
-     VALUES (@types, @content, @sourceApp, @windowTitle, @createdAt, @hash, @sensitive, @blobPath, @contentPreview)`
+       (types, content, source_app, source_icon, window_title, created_at, hash, sensitive, blob_path, content_preview)
+     VALUES (@types, @content, @sourceApp, @sourceIcon, @windowTitle, @createdAt, @hash, @sensitive, @blobPath, @contentPreview)`
   )
   const result = stmt.run({
     types: JSON.stringify(clipping.types),
     content: clipping.content,
     sourceApp: clipping.sourceApp ?? null,
+    sourceIcon: clipping.sourceIcon ?? null,
     windowTitle: clipping.windowTitle ?? null,
     createdAt: Date.now(),
     hash: clipping.hash,
@@ -313,10 +324,10 @@ export function listReferencedBlobPaths(): string[] {
 export function listSourceApps(): AppFacet[] {
   const rows = getDb()
     .prepare(
-      `SELECT source_app AS name, COUNT(*) AS count FROM clippings
+      `SELECT source_app AS name, MAX(source_icon) AS icon, COUNT(*) AS count FROM clippings
        WHERE source_app IS NOT NULL GROUP BY source_app ORDER BY count DESC, name`
     )
-    .all() as { name: string; count: number }[]
+    .all() as { name: string; icon: string | null; count: number }[]
   return rows
 }
 

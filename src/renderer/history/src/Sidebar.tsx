@@ -100,14 +100,25 @@ export function Sidebar(props: SidebarProps): React.JSX.Element {
 
       <div className="sidebar-heading">Apps</div>
       {apps.length === 0 && <div className="sidebar-empty">None yet</div>}
-      {apps.map((app) =>
-        entry(
-          `app-${app.name}`,
-          app.name,
-          { kind: 'app', app: app.name },
+      {apps.map((app) => (
+        <button
+          key={`app-${app.name}`}
+          className={`sidebar-item${
+            isSame(selection, { kind: 'app', app: app.name }) ? ' sidebar-item-active' : ''
+          }`}
+          onClick={() => props.onSelect({ kind: 'app', app: app.name })}
+        >
+          <span className="sidebar-item-label sidebar-app">
+            {app.icon ? (
+              <img className="app-icon" src={app.icon} alt="" draggable={false} />
+            ) : (
+              <span className="app-icon-fallback">{app.name.charAt(0).toUpperCase()}</span>
+            )}
+            {app.name}
+          </span>
           <span className="sidebar-count">{app.count}</span>
-        )
-      )}
+        </button>
+      ))}
 
       <div className="sidebar-heading">Types</div>
       {types.length === 0 && <div className="sidebar-empty">None yet</div>}

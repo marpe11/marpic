@@ -98,6 +98,45 @@ body {
   white-space: nowrap;
 }
 
+.sidebar-app {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.app-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.app-icon-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-hover);
+  color: var(--text-dim);
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cell-app-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.cell-app-icon-fallback {
+  width: 14px;
+  height: 14px;
+  font-size: 9px;
+}
+
 .sidebar-count {
   font-size: 11px;
   color: var(--text-dim);

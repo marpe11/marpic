@@ -2,7 +2,7 @@ import { clipboard, ClipboardItem, nativeImage } from 'electron'
 import { createHash } from 'node:crypto'
 import type { Clipping } from '../../shared/types'
 import { classifyText, makeContentPreview } from './classifier'
-import { getFrontmostApp, isPasswordManagerApp } from './sourceApp'
+import { getAppIconDataUrl, getFrontmostAppInfo, isPasswordManagerApp } from './sourceApp'
 import { ClipboardWatcher } from './watcher'
 import { cleanOrphanBlobs, deleteBlob, readBlobBuffer, saveBlob } from '../storage/blobs'
 import {
@@ -76,7 +76,9 @@ export class ClipboardManager {
   private async handleChange(
     change: import('./watcher').ClipboardChange
   ): Promise<void> {
-    const sourceApp = await getFrontmostApp()
+    const info = await getFrontmostAppInfo()
+    const sourceApp = info.name
+    const sourceIcon = info.appPath ? await getAppIconDataUrl(info.appPath) : null
     const fromPasswordManager = isPasswordManagerApp(sourceApp)
     const sensitive = change.concealed || fromPasswordManager
 
@@ -87,8 +89,10 @@ export class ClipboardManager {
       const size = nativeImage.createFromBuffer(change.buffer).getSize()
       const inserted = insertClipping({
         types: ['image'],
-        content: blobPath,
+        // Keep `content` light for image clippings — the payload lives in the blob.
+        content: '',
         sourceApp,
+        sourceIcon,
         hash: change.hash,
         sensitive,
         blobPath,
@@ -103,6 +107,7 @@ export class ClipboardManager {
       types,
       content: change.text,
       sourceApp,
+      sourceIcon,
       hash: change.hash,
       sensitive,
       contentPreview: makeContentPreview(change.text)
@@ -158,8 +163,9 @@ export class ClipboardManager {
       }
     }
 
-    this.watcher.suppressContent(clipping.content)
-    await clipboard.writeText(clipping.content)
+    const text = clipping.content || clipping.contentPreview || ''
+    this.watcher.suppressContent(text)
+    await clipboard.writeText(text)
   }
 }
 

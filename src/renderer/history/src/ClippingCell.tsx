@@ -95,6 +95,15 @@ export function ClippingCell(props: ClippingCellProps): React.JSX.Element {
     >
       <div className="cell-body">{body}</div>
       <div className="cell-footer">
+        {clipping.sourceIcon ? (
+          <img className="app-icon cell-app-icon" src={clipping.sourceIcon} alt="" draggable={false} />
+        ) : (
+          clipping.sourceApp && (
+            <span className="app-icon-fallback cell-app-icon-fallback">
+              {clipping.sourceApp.charAt(0).toUpperCase()}
+            </span>
+          )
+        )}
         <span className="cell-app">{clipping.sourceApp ?? 'Unknown'}</span>
         <span className="cell-time">{timeAgo(clipping.createdAt)}</span>
         <button

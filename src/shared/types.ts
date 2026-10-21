@@ -12,6 +12,7 @@ export interface Clipping {
   types: ClippingType[]
   content: string
   sourceApp: string | null
+  sourceIcon: string | null
   windowTitle: string | null
   createdAt: number
   favorite: boolean
@@ -26,6 +27,7 @@ export interface NewClipping {
   types: ClippingType[]
   content: string
   sourceApp?: string | null
+  sourceIcon?: string | null
   windowTitle?: string | null
   hash: string
   sensitive?: boolean
@@ -45,6 +47,7 @@ export interface ClippingFilter {
 
 export interface AppFacet {
   name: string
+  icon: string | null
   count: number
 }
 
