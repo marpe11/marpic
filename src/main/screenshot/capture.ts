@@ -59,6 +59,10 @@ export async function captureAllScreens(): Promise<void> {
   }
 }
 
+export function hasCaptures(): boolean {
+  return captures.size > 0
+}
+
 export function getCapture(displayId: number): OverlayCapture | null {
   return captures.get(displayId) ?? null
 }
