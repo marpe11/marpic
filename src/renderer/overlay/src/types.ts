@@ -1,5 +1,5 @@
 export type DrawToolId = 'pencil' | 'line' | 'arrow' | 'ellipse' | 'rectangle' | 'marker'
-export type ToolId = DrawToolId | 'text'
+export type ToolId = DrawToolId | 'text' | 'blur'
 
 export interface Point {
   x: number
@@ -31,7 +31,24 @@ export interface TextStroke {
   fontSize: number
 }
 
-export type Stroke = DrawStroke | TextStroke
+// Pixelate/mosaic region: deterministic, no ctx.filter dependency.
+export interface BlurStroke {
+  kind: 'blur'
+  x: number
+  y: number
+  w: number
+  h: number
+  blockSize: number
+}
+
+export type Stroke = DrawStroke | TextStroke | BlurStroke
+
+// Where a blur stroke samples its pixels from (screenshot image space).
+export interface BlurSource {
+  img: HTMLImageElement | null
+  scaleX: number
+  scaleY: number
+}
 
 // Lightshot constants (docs/re/lightshot-spec.md §4.2/§5).
 export const STROKE_WIDTH_MIN = 3
@@ -45,6 +62,9 @@ export const ARROW_HEAD_ANGLE = Math.PI / 16 // ±11.25°
 export const ARROW_HEAD_FACTOR = 4
 export const DIM_ALPHA = 0.5
 export const DEFAULT_COLOR = '#ff0000'
+export const BLUR_SIZE_MIN = 4
+export const BLUR_SIZE_MAX = 40
+export const BLUR_SIZE_DEFAULT = 10
 
 export const STORAGE_KEYS = {
   color: 'marpic.overlay.color',

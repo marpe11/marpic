@@ -1,6 +1,6 @@
 import type { ToolId } from './types'
 
-export const DRAW_TOOLBAR_SIZE = { width: 40, height: 296 }
+export const DRAW_TOOLBAR_SIZE = { width: 40, height: 328 }
 export const ACTIONS_TOOLBAR_SIZE = { width: 344, height: 40 }
 
 interface DrawToolDef {
@@ -70,6 +70,18 @@ const DRAW_TOOLS: DrawToolDef[] = [
       <svg viewBox="0 0 16 16" width="16" height="16">
         <path d="M3 12 L12 3" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity="0.5" />
         <path d="M2 14 L4 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    )
+  },
+  {
+    id: 'blur',
+    label: 'Blur (pixelate)',
+    icon: (
+      <svg viewBox="0 0 16 16" width="16" height="16">
+        <rect x="2" y="2" width="5" height="5" fill="currentColor" opacity="0.9" />
+        <rect x="9" y="2" width="5" height="5" fill="currentColor" opacity="0.35" />
+        <rect x="2" y="9" width="5" height="5" fill="currentColor" opacity="0.55" />
+        <rect x="9" y="9" width="5" height="5" fill="currentColor" opacity="0.75" />
       </svg>
     )
   },

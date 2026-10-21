@@ -2,6 +2,8 @@ import {
   ARROW_HEAD_ANGLE,
   ARROW_HEAD_FACTOR,
   MARKER_ALPHA,
+  type BlurSource,
+  type BlurStroke,
   type Point,
   type Rect,
   type Stroke
@@ -105,7 +107,62 @@ export function resizeSelection(
   return { x: nx, y: ny, w: nx2 - nx, h: ny2 - ny }
 }
 
-export function drawStroke(ctx: CanvasRenderingContext2D, stroke: Stroke): void {
+// Reused scratch canvas for pixelation (avoids an allocation per frame).
+let blurScratch: HTMLCanvasElement | null = null
+
+export function drawBlurStroke(
+  ctx: CanvasRenderingContext2D,
+  stroke: BlurStroke,
+  source?: BlurSource
+): void {
+  const img = source?.img ?? null
+  if (!img || stroke.w < 1 || stroke.h < 1) {
+    // No source pixels (e.g. capture failed): show a dashed placeholder.
+    ctx.save()
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'
+    ctx.setLineDash([4, 4])
+    ctx.strokeRect(stroke.x + 0.5, stroke.y + 0.5, stroke.w, stroke.h)
+    ctx.restore()
+    return
+  }
+
+  const scaleX = source?.scaleX ?? 1
+  const scaleY = source?.scaleY ?? 1
+  const cols = Math.max(1, Math.round(stroke.w / stroke.blockSize))
+  const rows = Math.max(1, Math.round(stroke.h / stroke.blockSize))
+
+  blurScratch ??= document.createElement('canvas')
+  blurScratch.width = cols
+  blurScratch.height = rows
+  const sctx = blurScratch.getContext('2d')
+  if (!sctx) return
+  sctx.drawImage(
+    img,
+    stroke.x * scaleX,
+    stroke.y * scaleY,
+    stroke.w * scaleX,
+    stroke.h * scaleY,
+    0,
+    0,
+    cols,
+    rows
+  )
+
+  ctx.save()
+  ctx.imageSmoothingEnabled = false
+  ctx.drawImage(blurScratch, 0, 0, cols, rows, stroke.x, stroke.y, stroke.w, stroke.h)
+  ctx.restore()
+}
+
+export function drawStroke(
+  ctx: CanvasRenderingContext2D,
+  stroke: Stroke,
+  source?: BlurSource
+): void {
+  if (stroke.kind === 'blur') {
+    drawBlurStroke(ctx, stroke, source)
+    return
+  }
   if (stroke.kind === 'text') {
     ctx.save()
     ctx.fillStyle = stroke.color

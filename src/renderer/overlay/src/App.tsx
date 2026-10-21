@@ -23,10 +23,14 @@ import {
   DEFAULT_COLOR,
   DIM_ALPHA,
   FONT_SIZE_DEFAULT,
+  BLUR_SIZE_DEFAULT,
+  BLUR_SIZE_MAX,
+  BLUR_SIZE_MIN,
   STORAGE_KEYS,
   STROKE_WIDTH_DEFAULT,
   STROKE_WIDTH_MAX,
   STROKE_WIDTH_MIN,
+  type BlurSource,
   type DrawStroke,
   type Point,
   type Rect,
@@ -39,6 +43,7 @@ type DragSession =
   | { mode: 'move'; offsetX: number; offsetY: number }
   | { mode: 'resize'; zone: ResizeZone }
   | { mode: 'draw' }
+  | { mode: 'blur'; start: Point }
 
 interface EditorState {
   viewW: number
@@ -46,9 +51,11 @@ interface EditorState {
   selection: Rect | null
   strokes: Stroke[]
   liveStroke: DrawStroke | null
+  liveBlur: Rect | null
   activeTool: ToolId | null
   color: string
   strokeWidth: number
+  blurSize: number
   drag: DragSession | null
   textDraft: TextDraft | null
 }
@@ -73,9 +80,11 @@ export default function App(): React.JSX.Element {
     selection: null,
     strokes: [],
     liveStroke: null,
+    liveBlur: null,
     activeTool: null,
     color: loadColor(),
     strokeWidth: STROKE_WIDTH_DEFAULT,
+    blurSize: BLUR_SIZE_DEFAULT,
     drag: null,
     textDraft: null
   })
@@ -124,8 +133,16 @@ export default function App(): React.JSX.Element {
       )
     }
 
-    for (const stroke of s.strokes) drawStroke(ctx, stroke)
-    if (s.liveStroke) drawStroke(ctx, s.liveStroke)
+    const blurSource: BlurSource = {
+      img,
+      scaleX: img ? img.naturalWidth / s.viewW : 1,
+      scaleY: img ? img.naturalHeight / s.viewH : 1
+    }
+    for (const stroke of s.strokes) drawStroke(ctx, stroke, blurSource)
+    if (s.liveStroke) drawStroke(ctx, s.liveStroke, blurSource)
+    if (s.liveBlur && s.liveBlur.w > 0 && s.liveBlur.h > 0) {
+      drawStroke(ctx, { kind: 'blur', ...s.liveBlur, blockSize: s.blurSize }, blurSource)
+    }
 
     if (sel && sel.w >= MIN_SELECTION && sel.h >= MIN_SELECTION) {
       drawSelectionBorder(ctx, sel)
@@ -242,26 +259,39 @@ export default function App(): React.JSX.Element {
     )
     ctx.scale(scaleX, scaleY)
     ctx.translate(-sel.x, -sel.y)
-    for (const stroke of s.strokes) drawStroke(ctx, stroke)
+    const blurSource: BlurSource = { img, scaleX, scaleY }
+    for (const stroke of s.strokes) drawStroke(ctx, stroke, blurSource)
     return out.toDataURL('image/png')
   }
 
   const runAction = (action: ActionId): void => {
-    if (action === 'close') {
-      void window.marpic?.closeOverlays()
+    if (!window.marpic) {
+      console.error(`[overlay] action "${action}" aborted: window.marpic unavailable (preload?)`)
       return
     }
-    if (!window.marpic) return
-    const dataUrl = composeFinal()
-    if (!dataUrl) return
-    // The main process closes the overlays after a successful action.
-    if (action === 'save') {
-      void window.marpic.saveScreenshot({ dataUrl })
-    } else if (action === 'copy') {
-      void window.marpic.copyScreenshot(dataUrl)
-    } else {
-      void window.marpic.printScreenshot(dataUrl)
+    if (action === 'close') {
+      window.marpic.closeOverlays().catch((error: unknown) => console.error('[overlay] close failed:', error))
+      return
     }
+    const dataUrl = composeFinal()
+    if (!dataUrl) {
+      console.warn(`[overlay] action "${action}" ignored: no selection or no capture`)
+      return
+    }
+    // The main process closes the overlays after a successful action.
+    const promise =
+      action === 'save'
+        ? window.marpic.saveScreenshot({ dataUrl })
+        : action === 'copy'
+          ? window.marpic.copyScreenshot(dataUrl)
+          : window.marpic.printScreenshot(dataUrl)
+    promise
+      .then((result) => {
+        if (action === 'save' && result === null) {
+          console.log('[overlay] save canceled by user')
+        }
+      })
+      .catch((error: unknown) => console.error(`[overlay] ${action} failed:`, error))
   }
 
   const setCursor = (cursor: string): void => {
@@ -270,8 +300,11 @@ export default function App(): React.JSX.Element {
 
   const pointFromEvent = (e: React.MouseEvent): Point => ({ x: e.clientX, y: e.clientY })
 
+  // SVG icons inside buttons are SVGElement, not HTMLElement — the guard must
+  // match any Element or a mousedown on an icon punches through to the canvas
+  // and destroys the selection (and the toolbars) before the click completes.
   const isOnChrome = (e: React.MouseEvent | React.WheelEvent): boolean =>
-    e.target instanceof HTMLElement && e.target.closest('.toolbar, .text-field') !== null
+    e.target instanceof Element && e.target.closest('.toolbar, .text-field') !== null
 
   const onMouseDown = (e: React.MouseEvent): void => {
     if (e.button !== 0 || isOnChrome(e)) return
@@ -284,6 +317,14 @@ export default function App(): React.JSX.Element {
     if (s.activeTool === 'text') {
       s.textDraft = { x: p.x, y: p.y, text: '', fontSize: loadFontSize() }
       bump()
+      return
+    }
+
+    if (s.activeTool === 'blur') {
+      s.drag = { mode: 'blur', start: p }
+      s.liveBlur = { x: p.x, y: p.y, w: 0, h: 0 }
+      setCursor('none')
+      render()
       return
     }
 
@@ -358,6 +399,9 @@ export default function App(): React.JSX.Element {
           }
         }
         break
+      case 'blur':
+        s.liveBlur = clampRectToView(normalizeRect(drag.start, p), s.viewW, s.viewH)
+        break
     }
     render()
     bump()
@@ -375,6 +419,12 @@ export default function App(): React.JSX.Element {
         if (moved) s.strokes.push(s.liveStroke)
         s.liveStroke = null
       }
+      setCursor('crosshair')
+    } else if (drag.mode === 'blur') {
+      if (s.liveBlur && s.liveBlur.w >= MIN_SELECTION && s.liveBlur.h >= MIN_SELECTION) {
+        s.strokes.push({ kind: 'blur', ...s.liveBlur, blockSize: s.blurSize })
+      }
+      s.liveBlur = null
       setCursor('crosshair')
     } else if (drag.mode === 'create') {
       // Click without drag on empty space clears the selection.
@@ -401,15 +451,21 @@ export default function App(): React.JSX.Element {
     bump()
   }
 
+  const adjustBrush = (delta: number): void => {
+    const s = st.current
+    if (s.activeTool === 'blur') {
+      s.blurSize = clamp(s.blurSize + delta, BLUR_SIZE_MIN, BLUR_SIZE_MAX)
+    } else {
+      s.strokeWidth = clamp(s.strokeWidth + delta, STROKE_WIDTH_MIN, STROKE_WIDTH_MAX)
+    }
+    if (s.liveBlur) render()
+    bump()
+  }
+
   const onWheel = (e: React.WheelEvent): void => {
     const s = st.current
     if (s.textDraft) return // the text field adjusts font size itself
-    s.strokeWidth = clamp(
-      s.strokeWidth + (e.deltaY < 0 ? 1 : -1),
-      STROKE_WIDTH_MIN,
-      STROKE_WIDTH_MAX
-    )
-    bump()
+    adjustBrush(e.deltaY < 0 ? 1 : -1)
   }
 
   useEffect(() => {
@@ -426,6 +482,7 @@ export default function App(): React.JSX.Element {
           // Release the tool (and any half-drawn stroke) like Lightshot.
           s.activeTool = null
           s.liveStroke = null
+          s.liveBlur = null
           s.drag = null
           setCursor('crosshair')
           render()
@@ -448,14 +505,12 @@ export default function App(): React.JSX.Element {
       }
       if (mod && (key === '=' || key === '+')) {
         e.preventDefault()
-        s.strokeWidth = clamp(s.strokeWidth + 1, STROKE_WIDTH_MIN, STROKE_WIDTH_MAX)
-        bump()
+        adjustBrush(1)
         return
       }
       if (mod && key === '-') {
         e.preventDefault()
-        s.strokeWidth = clamp(s.strokeWidth - 1, STROKE_WIDTH_MIN, STROKE_WIDTH_MAX)
-        bump()
+        adjustBrush(-1)
         return
       }
       if (mod && key === 's') {
