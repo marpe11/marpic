@@ -134,6 +134,13 @@ export function initDatabase(): Database.Database {
     }
     db.pragma('user_version = 2')
   }
+  if (version < 3) {
+    // v3: icons captured before this version came from app.getFileIcon, which
+    // returns the same generic document icon for every .app — drop them so
+    // rows fall back to the initial-letter badge until recaptured.
+    db.exec('UPDATE clippings SET source_icon = NULL')
+    db.pragma('user_version = 3')
+  }
   return db
 }
 

@@ -1,4 +1,4 @@
-import { app } from 'electron'
+import { nativeImage } from 'electron'
 import { execFile } from 'node:child_process'
 
 const CACHE_TTL_MS = 3000
@@ -34,9 +34,10 @@ let cached: { info: FrontmostAppInfo; at: number } | null = null
 let pending: Promise<FrontmostAppInfo> | null = null
 const iconCache = new Map<string, string | null>()
 
-function run(command: string, args: string[]): Promise<string> {
+function run(command: string, args: string[], timeoutMs = EXEC_TIMEOUT_MS): Promise<string> {
   return new Promise((resolve, reject) => {
-    execFile(command, args, { timeout: EXEC_TIMEOUT_MS }, (error, stdout) => {
+    // 16 MiB: the icon JXA returns a full-resolution PNG as base64 (~2–3 MB).
+    execFile(command, args, { timeout: timeoutMs, maxBuffer: 16 * 1024 * 1024 }, (error, stdout) => {
       if (error) reject(error)
       else resolve(stdout)
     })
@@ -61,23 +62,29 @@ async function detectFrontmostApp(): Promise<FrontmostAppInfo> {
   try {
     if (process.platform === 'darwin') {
       const raw = (await run('osascript', ['-l', 'JavaScript', '-e', FRONTMOST_JXA])).trim()
-      const parsed = JSON.parse(raw) as FrontmostAppInfo
+      // JXA emits {name, path, bundle}; FrontmostAppInfo uses appPath/bundleId.
+      const parsed = JSON.parse(raw) as { name: string | null; path: string | null; bundle: string | null }
+      const info: FrontmostAppInfo = {
+        name: parsed.name ?? null,
+        appPath: parsed.path ?? null,
+        bundleId: parsed.bundle ?? null
+      }
       // Menu-bar agents may have no bundleURL; fall back to System Events
-      // (POSIX path of the process file) for the app path.
-      if (!parsed.appPath) {
+      // (`path to frontmost application` returns the .app bundle).
+      if (!info.appPath) {
         try {
           const posix = (
             await run('osascript', [
               '-e',
-              'tell application "System Events" to get POSIX path of (file of first process whose frontmost is true)'
+              'POSIX path of (path to frontmost application)'
             ])
           ).trim()
-          if (posix.startsWith('/')) parsed.appPath = posix
+          if (posix.startsWith('/')) info.appPath = posix
         } catch {
           // keep null
         }
       }
-      return parsed
+      return info
     }
     if (process.platform === 'linux') {
       const root = await run('xprop', ['-root', '_NET_ACTIVE_WINDOW'])
@@ -118,24 +125,46 @@ export async function getFrontmostApp(): Promise<string | null> {
   return (await getFrontmostAppInfo()).name
 }
 
+// NSWorkspace.iconForFile: the same API Pasta uses. app.getFileIcon cannot be
+// used here — in Electron 44 it returns a generic document icon for .app
+// bundles (verified empirically: byte-identical output for every bundle).
+const ICON_JXA = `
+ObjC.import('AppKit');
+// With -e, argv is [osascript, -l, JavaScript, -e, <script>, <path>] — the
+// path is the LAST argument (index 4 would be the script text itself).
+const path = $.NSProcessInfo.processInfo.arguments.lastObject.js;
+const img = $.NSWorkspace.sharedWorkspace.iconForFile($(path));
+img.size = $.NSMakeSize(128, 128);
+const rep = $.NSBitmapImageRep.imageRepWithData(img.TIFFRepresentation);
+const png = rep.representationUsingTypeProperties($.NSBitmapImageFileTypePNG, $());
+png.base64EncodedStringWithOptions(0).js;
+`
+
 /**
- * 32×32 PNG data URL of an app's icon via Electron's `app.getFileIcon`.
- * Cached per path; fails silently to null (Linux/Windows paths are null anyway).
+ * 32×32 PNG data URL of an app's icon. The JXA returns a full-size PNG; the
+ * downscale happens here via nativeImage. Cached per path; fails silently to
+ * null (Linux/Windows paths are null anyway).
  */
 export async function getAppIconDataUrl(appPath: string): Promise<string | null> {
-  const hit = iconCache.get(appPath)
+  // If we were handed an executable path, walk up to the enclosing .app bundle.
+  const appIdx = appPath.indexOf('.app/')
+  const bundlePath = appIdx >= 0 ? appPath.slice(0, appIdx + 4) : appPath
+  const hit = iconCache.get(bundlePath)
   if (hit !== undefined) return hit
   let result: string | null = null
   try {
-    const icon = await app.getFileIcon(appPath, { size: 'normal' })
-    if (!icon.isEmpty()) {
-      const png = icon.resize({ width: ICON_SIZE, height: ICON_SIZE }).toPNG()
-      result = `data:image/png;base64,${png.toString('base64')}`
+    const base64 = (await run('osascript', ['-l', 'JavaScript', '-e', ICON_JXA, bundlePath], 5000)).trim()
+    if (base64.length > 0) {
+      const image = nativeImage.createFromBuffer(Buffer.from(base64, 'base64'))
+      if (!image.isEmpty()) {
+        const png = image.resize({ width: ICON_SIZE, height: ICON_SIZE }).toPNG()
+        result = `data:image/png;base64,${png.toString('base64')}`
+      }
     }
   } catch {
     // keep null
   }
-  iconCache.set(appPath, result)
+  iconCache.set(bundlePath, result)
   return result
 }
 
