@@ -7,20 +7,20 @@
 
   /* Liquid Glass materials — translucent fills layered over the native
      vibrancy (macOS) or the opaque fallback (other platforms). */
-  --glass: rgba(255, 255, 255, 0.055);
-  --glass-raised: rgba(255, 255, 255, 0.085);
+  --glass: rgba(255, 255, 255, 0.10);
+  --glass-raised: rgba(255, 255, 255, 0.14);
   --glass-floating: rgba(46, 46, 52, 0.62);
-  --glass-border: rgba(255, 255, 255, 0.11);
-  --glass-border-strong: rgba(255, 255, 255, 0.16);
-  --glass-separator: rgba(255, 255, 255, 0.08);
-  --glass-specular: inset 0 0.5px 0 rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-border-strong: rgba(255, 255, 255, 0.18);
+  --glass-separator: rgba(255, 255, 255, 0.10);
+  --glass-specular: inset 0 0.5px 0 rgba(255, 255, 255, 0.16);
   --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   --glass-shadow-floating: 0 12px 40px rgba(0, 0, 0, 0.5);
-  --glass-blur: blur(24px) saturate(170%);
+  --glass-blur: blur(28px) saturate(170%);
   --glass-blur-floating: blur(40px) saturate(180%);
 
   --text: #f2f2f5;
-  --text-dim: rgba(235, 235, 245, 0.55);
+  --text-dim: rgba(235, 235, 245, 0.62);
   --accent: #0a84ff;
   --danger: #ff453a;
 
@@ -82,10 +82,10 @@ body.platform-darwin {
   height: 100%;
 }
 
-/* macOS: base tint over the vibrancy material so content stays legible on
-   bright desktops — Liquid Glass remains visible but text keeps contrast. */
+/* macOS: minimal tint over the vibrancy material — just enough to keep text
+   legible on bright desktops while staying very translucent. */
 body.platform-darwin .app {
-  background: rgba(17, 17, 21, 0.38);
+  background: rgba(17, 17, 21, 0.16);
 }
 
 /* ---------- Sidebar ---------- */
@@ -101,7 +101,7 @@ body.platform-darwin .app {
 
 body.platform-darwin .sidebar {
   /* Slightly deepen the native material instead of an opaque fill. */
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(0, 0, 0, 0.08);
 }
 
 .sidebar-title {
@@ -712,4 +712,15 @@ body.platform-darwin .sidebar {
   white-space: pre-wrap;
   word-break: break-word;
   user-select: text;
+}
+
+.version-badge {
+  position: fixed;
+  right: 10px;
+  bottom: 6px;
+  font-size: 10px;
+  color: var(--text-dim);
+  opacity: 0.6;
+  pointer-events: none;
+  user-select: none;
 }

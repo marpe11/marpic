@@ -120,6 +120,44 @@ body,
   color: rgba(255, 255, 255, 0.5);
 }
 
+.codeshot-panel {
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.codeshot-swatches {
+  display: flex;
+  gap: 6px;
+}
+
+.codeshot-swatch {
+  width: 36px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease;
+}
+
+.codeshot-swatch:hover {
+  transform: scale(1.08);
+}
+
+.codeshot-swatch.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.8);
+}
+
+.codeshot-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
 .text-field {
   position: absolute;
   z-index: 20;

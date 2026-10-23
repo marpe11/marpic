@@ -1,13 +1,15 @@
 import { BrowserWindow, dialog, ipcMain } from 'electron'
 import { IpcChannels } from '../../shared/ipc-channels'
-import type { OverlayCapture, ScreenshotSave } from '../../shared/types'
+import type { OverlayCapture, ScreenshotSave, WindowInfo } from '../../shared/types'
 import { closeOverlays, setOverlaysAlwaysOnTop } from '../windows/overlayWindows'
+import { closeWinshotPicker } from '../windows/winshotWindow'
 import {
   copyScreenshotToClipboard,
   getCapture,
   printScreenshot,
   saveScreenshotToDisk
 } from './capture'
+import { listOpenWindows, pickWindowShot, startWindowShot } from './windowShot'
 
 function reportFailure(what: string, error: unknown): void {
   console.error(`[screenshot] ${what} failed:`, error)
@@ -70,5 +72,21 @@ export function registerScreenshotIpc(): void {
 
   ipcMain.handle(IpcChannels.OverlayClose, (): void => {
     closeOverlays()
+  })
+
+  ipcMain.handle(IpcChannels.WindowShotStart, async (): Promise<void> => {
+    await startWindowShot()
+  })
+
+  ipcMain.handle(IpcChannels.WindowShotList, async (): Promise<WindowInfo[]> => {
+    return listOpenWindows()
+  })
+
+  ipcMain.handle(IpcChannels.WindowShotPick, async (_event, sourceId: string): Promise<void> => {
+    await pickWindowShot(sourceId)
+  })
+
+  ipcMain.handle(IpcChannels.WindowShotClose, (): void => {
+    closeWinshotPicker()
   })
 }

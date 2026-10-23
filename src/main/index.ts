@@ -1,10 +1,11 @@
 import { app } from 'electron'
 import { ClipboardManager, initClipboardManager } from './clipboard/manager'
 import { registerIpcHandlers } from './ipc'
-import { registerScreenshotIpc, startScreenshotCapture } from './screenshot'
-import { registerShortcuts, unregisterShortcuts } from './shortcuts'
+import { registerScreenshotIpc, startScreenshotCapture, startWindowShot } from './screenshot'
+import { defaultShortcuts, registerShortcuts, unregisterShortcuts } from './shortcuts'
 import { deleteBlob } from './storage/blobs'
 import { clearHistory, initDatabase } from './storage/db'
+import { getSetting } from './storage/settings'
 import { createTray } from './tray'
 import { broadcastClippingsChanged, showHistoryWindow, toggleHistoryWindow } from './windows/historyWindow'
 
@@ -29,23 +30,39 @@ if (!gotLock) {
     registerScreenshotIpc()
     manager.start()
 
-    createTray({
-      isPaused: () => manager.isPaused(),
-      togglePause: () => manager.setPaused(!manager.isPaused()),
-      clearHistory: () => {
-        for (const clipping of clearHistory()) {
-          deleteBlob(clipping.blobPath)
-        }
-        broadcastClippingsChanged()
-      }
-    })
+    let shortcuts
+    try {
+      shortcuts = getSetting('shortcuts')
+    } catch {
+      shortcuts = defaultShortcuts()
+    }
 
-    registerShortcuts({
-      toggleHistory: toggleHistoryWindow,
-      startScreenshot: () => {
-        void startScreenshotCapture()
-      }
-    })
+    createTray(
+      {
+        isPaused: () => manager.isPaused(),
+        togglePause: () => manager.setPaused(!manager.isPaused()),
+        clearHistory: () => {
+          for (const clipping of clearHistory()) {
+            deleteBlob(clipping.blobPath)
+          }
+          broadcastClippingsChanged()
+        }
+      },
+      shortcuts
+    )
+
+    registerShortcuts(
+      {
+        toggleHistory: toggleHistoryWindow,
+        startScreenshot: () => {
+          void startScreenshotCapture()
+        },
+        startWindowShot: () => {
+          void startWindowShot()
+        }
+      },
+      shortcuts
+    )
 
     app.on('will-quit', () => {
       unregisterShortcuts()

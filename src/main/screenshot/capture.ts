@@ -67,6 +67,11 @@ export function getCapture(displayId: number): OverlayCapture | null {
   return captures.get(displayId) ?? null
 }
 
+// Window Shot injects its capture for the cursor display through here.
+export function setCapture(capture: OverlayCapture): void {
+  captures.set(capture.displayId, capture)
+}
+
 export function clearCaptures(): void {
   captures.clear()
 }

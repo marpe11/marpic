@@ -1,4 +1,5 @@
 import type { MarpicSettings } from '../../shared/types'
+import { defaultShortcuts } from '../../shared/shortcuts'
 import { getDb } from './db'
 
 const DEFAULTS: MarpicSettings = {
@@ -9,7 +10,8 @@ const DEFAULTS: MarpicSettings = {
   gridRows: 3,
   gridColumns: 3,
   defaultAction: 'copy',
-  pinned: false
+  pinned: false,
+  shortcuts: defaultShortcuts()
 }
 
 export function defaultSettings(): MarpicSettings {

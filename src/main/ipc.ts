@@ -20,7 +20,10 @@ import {
 } from './storage/db'
 import { getAllSettings, setSetting } from './storage/settings'
 import { startScreenshotCapture } from './screenshot'
+import { reregisterShortcuts } from './shortcuts'
+import { updateTrayShortcuts } from './tray'
 import { broadcastClippingsChanged, hideHistoryWindow, setPinned } from './windows/historyWindow'
+import { closeSettingsWindow } from './windows/settingsWindow'
 import type {
   AppFacet,
   Clipping,
@@ -28,6 +31,7 @@ import type {
   Collection,
   CollectionWithCount,
   MarpicSettings,
+  ShortcutConfig,
   TypeFacet
 } from '../shared/types'
 
@@ -120,9 +124,18 @@ export function registerIpcHandlers(manager: ClipboardManager): void {
       setSetting(key, value)
       if (key === 'pinned') setPinned(value as boolean)
       if (key === 'historyLimit' || key === 'historyDays') manager.applyEviction()
+      if (key === 'shortcuts') {
+        const config = value as ShortcutConfig
+        reregisterShortcuts(config)
+        updateTrayShortcuts(config)
+      }
       broadcastClippingsChanged()
     }
   )
+
+  ipcMain.handle(IpcChannels.SettingsWindowClose, (): void => {
+    closeSettingsWindow()
+  })
 
   ipcMain.handle(IpcChannels.WatcherSetPaused, (_event, paused: boolean): void => {
     manager.setPaused(paused === true)

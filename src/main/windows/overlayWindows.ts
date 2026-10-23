@@ -4,12 +4,14 @@ import { clearCaptures } from '../screenshot/capture'
 
 let overlayWindows: BrowserWindow[] = []
 
-export function openOverlays(): void {
+export function openOverlays(displayIds?: number[]): void {
   closeOverlays()
 
   const cursorDisplay = screen.getDisplayNearestPoint(screen.getCursorScreenPoint())
 
   for (const display of screen.getAllDisplays()) {
+    // Window Shot opens the editor only on the display under the cursor.
+    if (displayIds && !displayIds.includes(display.id)) continue
     const isMac = process.platform === 'darwin'
     const win = new BrowserWindow({
       x: display.bounds.x,

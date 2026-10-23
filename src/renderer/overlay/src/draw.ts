@@ -128,6 +128,8 @@ export function drawBlurStroke(
 
   const scaleX = source?.scaleX ?? 1
   const scaleY = source?.scaleY ?? 1
+  const offsetX = source?.offsetX ?? 0
+  const offsetY = source?.offsetY ?? 0
   const cols = Math.max(1, Math.round(stroke.w / stroke.blockSize))
   const rows = Math.max(1, Math.round(stroke.h / stroke.blockSize))
 
@@ -138,8 +140,8 @@ export function drawBlurStroke(
   if (!sctx) return
   sctx.drawImage(
     img,
-    stroke.x * scaleX,
-    stroke.y * scaleY,
+    (stroke.x - offsetX) * scaleX,
+    (stroke.y - offsetY) * scaleY,
     stroke.w * scaleX,
     stroke.h * scaleY,
     0,

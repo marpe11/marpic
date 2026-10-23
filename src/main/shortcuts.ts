@@ -1,27 +1,23 @@
 import { globalShortcut } from 'electron'
+import type { ShortcutConfig } from '../shared/types'
+import { defaultShortcuts } from '../shared/shortcuts'
+
+export type { ShortcutConfig }
+export { defaultShortcuts }
 
 export interface ShortcutActions {
   toggleHistory: () => void
   startScreenshot: () => void
+  startWindowShot: () => void
 }
 
-export interface ShortcutConfig {
-  historyPanel: string
-  screenshot: string
-}
+let registeredActions: ShortcutActions | null = null
 
-export function defaultShortcuts(): ShortcutConfig {
-  return {
-    historyPanel: 'CommandOrControl+Alt+V',
-    screenshot: process.platform === 'darwin' ? 'Command+Shift+9' : 'PrintScreen'
-  }
-}
-
-// Kept so Preferences can re-register accelerators at runtime.
 export function registerShortcuts(
   actions: ShortcutActions,
   config: ShortcutConfig = defaultShortcuts()
 ): boolean {
+  registeredActions = actions
   globalShortcut.unregisterAll()
 
   const okHistory = globalShortcut.register(config.historyPanel, actions.toggleHistory)
@@ -34,7 +30,19 @@ export function registerShortcuts(
     console.warn(`[shortcuts] failed to register: ${config.screenshot}`)
   }
 
-  return okHistory && okScreenshot
+  const okWindowShot = globalShortcut.register(config.windowShot, actions.startWindowShot)
+  if (!okWindowShot) {
+    console.warn(`[shortcuts] failed to register: ${config.windowShot}`)
+  }
+
+  return okHistory && okScreenshot && okWindowShot
+}
+
+// Re-registers with the actions captured at startup (Preferences edits the
+// accelerators at runtime).
+export function reregisterShortcuts(config: ShortcutConfig): boolean {
+  if (!registeredActions) return false
+  return registerShortcuts(registeredActions, config)
 }
 
 export function unregisterShortcuts(): void {

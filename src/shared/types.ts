@@ -62,6 +62,12 @@ export interface CollectionWithCount extends Collection {
 
 export type DefaultAction = 'copy' | 'paste' | 'copyAndPaste'
 
+export interface ShortcutConfig {
+  historyPanel: string
+  screenshot: string
+  windowShot: string
+}
+
 export interface MarpicSettings {
   historyLimit: number
   historyDays: number
@@ -71,6 +77,7 @@ export interface MarpicSettings {
   gridColumns: number
   defaultAction: DefaultAction
   pinned: boolean
+  shortcuts: ShortcutConfig
 }
 
 export interface Collection {
@@ -85,6 +92,16 @@ export interface OverlayCapture {
   width: number
   height: number
   scaleFactor: number
+  // 'window' captures come from Window Shot: the overlay letterboxes the image
+  // (aspect differs from the display) and pre-selects the whole window.
+  kind?: 'screen' | 'window'
+}
+
+export interface WindowInfo {
+  id: string
+  name: string
+  appIconDataUrl: string | null
+  thumbnailDataUrl: string
 }
 
 export interface ScreenshotSave {
@@ -103,6 +120,10 @@ export interface MarpicApi {
   saveScreenshot: (payload: ScreenshotSave) => Promise<string | null>
   copyScreenshot: (dataUrl: string) => Promise<void>
   printScreenshot: (dataUrl: string) => Promise<void>
+  startWindowShot: () => Promise<void>
+  listWindows: () => Promise<WindowInfo[]>
+  pickWindow: (sourceId: string) => Promise<void>
+  closeWindowShot: () => Promise<void>
   listClippingsFiltered: (filter: ClippingFilter) => Promise<Clipping[]>
   copyClipping: (id: number, asPlainText?: boolean) => Promise<void>
   clearClippings: () => Promise<void>
@@ -116,6 +137,7 @@ export interface MarpicApi {
   assignToCollection: (clippingId: number, collectionId: number | null) => Promise<void>
   getSettings: () => Promise<MarpicSettings>
   setSetting: <K extends keyof MarpicSettings>(key: K, value: MarpicSettings[K]) => Promise<void>
+  closeSettingsWindow: () => Promise<void>
   setWatcherPaused: (paused: boolean) => Promise<void>
   isWatcherPaused: () => Promise<boolean>
   hideHistory: () => Promise<void>

@@ -63,7 +63,8 @@ Monorepo de pacote único: `src/main` (processo principal), `src/preload`, `src/
 - Undo/Redo de deleções.
 
 ### 2.8 Tray (menu bar)
-- Ícone na tray: Pause/Resume, abrir janela, Preferences, Clear History (com confirmação), Quit.
+- Ícone na tray: Open (⌘⌥V), Take Screenshot (⌘⇧9 / PrintScreen), Capture Window (⌘⇧8 / Alt+PrintScreen), Pause/Resume, Preferences, Clear History (com confirmação), Quit.
+- Os atalhos globais aparecem ao lado de cada ação no menu (mesma config do `globalShortcut`, reconfigurável).
 
 ### 2.9 Atalhos (dentro da janela)
 | Atalho | Ação |
@@ -81,10 +82,10 @@ Monorepo de pacote único: `src/main` (processo principal), `src/preload`, `src/
 - Multi-monitor: um overlay fullscreen por display (janela frameless, `fullscreen`, por `screen.getAllDisplays()`), imagem congelada via desktopCapturer em resolução nativa.
 
 ### 3.2 Overlay de seleção
-- Tela escurecida a **50%**; região selecionada em brilho pleno.
+- Tela escurecida a **50%** com **fade-in animado** (~160 ms, ease-out) ao abrir; região selecionada em brilho pleno.
 - Borda tracejada; **badge `%dx%d`** com dimensões ao vivo.
 - Arrastar em área vazia: nova seleção; **duplo clique = tela inteira**; arrastar dentro: move; bordas: redimensiona (8 zonas).
-- Setas movem 1px; **Shift+setas redimensiona**; Esc: solta ferramenta → cancela tudo.
+- Setas movem 1px; **Shift+setas redimensiona**; Esc: solta ferramenta → fecha painel Code Shot → cancela tudo.
 - Cursores: crosshair / mão / resize por zona.
 
 ### 3.3 Ferramentas de edição (barra vertical)
@@ -97,10 +98,21 @@ Espessura 3–50 (scroll ou ⌘+/-). Traços rasterizados no recorte final (canv
 | Save | ⌘/Ctrl+S | Salvar PNG (dialog), nome `Screenshot at MMM dd HH-mm-ss.png` |
 | Copy | ⌘/Ctrl+C | Copiar p/ clipboard **+ salvar no histórico do Marpic** |
 | Print | ⌘/Ctrl+P | Imprimir (centralizado/escalado) |
+| Code Shot | ⌘/Ctrl+K | Abre painel de emolduramento (ver §3.4a) |
 | Upload | ⌘/Ctrl+D | Upload p/ serviço de imagens (fase 2 — ver §5) |
 | Share | — | Compartilhar URL (fase 2) |
 | Search | — | Busca reversa Google (fase 2 — depende de upload) |
 | Close | ⌘/Ctrl+X | Cancelar |
+
+### 3.4a Code Shot (screenshot emoldurado de código)
+- Painel (popover acima da barra de ações) com **presets de gradiente** de fundo (Amber, Dusk, Ocean, Rose, Slate — escolha persistida) e ações **Copy/Save**.
+- Composição: crop da seleção (com anotações rasterizadas) dentro de uma **janela estilo macOS** — traffic lights, cantos arredondados, sombra projetada — sobre fundo em gradiente (estética ray.so/carbon).
+- A barra de título amostra a cor do pixel superior-esquerdo do crop para harmonizar com o tema do editor capturado.
+
+### 3.4b Window Shot (captura de janela)
+- Hotkey global: **⌘⇧8** (Mac) / **Alt+PrintScreen** (Win/Linux). Também via tray ("Capture Window…").
+- Painel picker perto do cursor lista janelas abertas (thumbnail + ícone do app + título, via `desktopCapturer` `types: ['window']`); Esc ou clique fora cancela.
+- Ao escolher: a janela é capturada em resolução plena e abre no editor overlay **somente no display do cursor**, letterboxed (contain, centralizada) e **pré-selecionada** — pronta para Copy/Save/anotações.
 
 ### 3.5 Integração clipboard
 Todo screenshot (save/copy) vira um clipping tipo `screenshot` no histórico, com pseudo-app "Screenshot" como origem.
@@ -137,5 +149,6 @@ marpic/
     ├── preload/
     └── renderer/
         ├── history/       # React: janela do histórico
-        └── overlay/       # React: overlay de screenshot/editor
+        ├── overlay/       # React: overlay de screenshot/editor
+        └── winshot/       # React: picker de janelas (Window Shot)
 ```

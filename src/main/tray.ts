@@ -1,7 +1,9 @@
 import { app, dialog, Menu, nativeImage, Tray } from 'electron'
 import { join } from 'node:path'
-import { startScreenshotCapture } from './screenshot'
+import { startScreenshotCapture, startWindowShot } from './screenshot'
+import { defaultShortcuts, type ShortcutConfig } from './shortcuts'
 import { showHistoryWindow } from './windows/historyWindow'
+import { showSettingsWindow } from './windows/settingsWindow'
 
 export interface TrayActions {
   isPaused: () => boolean
@@ -32,7 +34,20 @@ function trayIcon(): Electron.NativeImage {
   return image
 }
 
-export function createTray(actions: TrayActions): Tray {
+let currentShortcuts: ShortcutConfig = defaultShortcuts()
+let rebuild: (() => void) | null = null
+
+/** Re-renders the tray menu with new accelerators (Preferences edits them at runtime). */
+export function updateTrayShortcuts(shortcuts: ShortcutConfig): void {
+  currentShortcuts = shortcuts
+  rebuild?.()
+}
+
+export function createTray(
+  actions: TrayActions,
+  shortcuts: ShortcutConfig = defaultShortcuts()
+): Tray {
+  currentShortcuts = shortcuts
   const tray = new Tray(trayIcon())
   tray.setToolTip('Marpic')
 
@@ -41,12 +56,21 @@ export function createTray(actions: TrayActions): Tray {
     const menu = Menu.buildFromTemplate([
       {
         label: 'Open Marpic',
+        accelerator: currentShortcuts.historyPanel,
         click: () => showHistoryWindow()
       },
       {
         label: 'Take Screenshot',
+        accelerator: currentShortcuts.screenshot,
         click: () => {
           void startScreenshotCapture()
+        }
+      },
+      {
+        label: 'Capture Window…',
+        accelerator: currentShortcuts.windowShot,
+        click: () => {
+          void startWindowShot()
         }
       },
       { type: 'separator' },
@@ -59,12 +83,7 @@ export function createTray(actions: TrayActions): Tray {
       },
       {
         label: 'Preferences…',
-        click: () => {
-          // Stub: no dedicated preferences window yet — open the history window,
-          // where grid/pin settings are already exposed.
-          console.log('[tray] Preferences requested (stub: opening history window)')
-          showHistoryWindow()
-        }
+        click: () => showSettingsWindow()
       },
       { type: 'separator' },
       {
@@ -93,6 +112,7 @@ export function createTray(actions: TrayActions): Tray {
     tray.setContextMenu(menu)
   }
 
+  rebuild = rebuildMenu
   rebuildMenu()
   tray.on('click', () => showHistoryWindow())
   return tray

@@ -1,7 +1,7 @@
 import type { ToolId } from './types'
 
 export const DRAW_TOOLBAR_SIZE = { width: 40, height: 328 }
-export const ACTIONS_TOOLBAR_SIZE = { width: 344, height: 40 }
+export const ACTIONS_TOOLBAR_SIZE = { width: 436, height: 40 }
 
 interface DrawToolDef {
   id: ToolId
@@ -160,7 +160,7 @@ export function DrawToolbar(props: DrawToolbarProps): React.JSX.Element {
   )
 }
 
-export type ActionId = 'save' | 'copy' | 'print' | 'close'
+export type ActionId = 'save' | 'copy' | 'print' | 'code' | 'close'
 
 interface ActionDef {
   id: ActionId
@@ -173,6 +173,7 @@ const ACTIONS: ActionDef[] = [
   { id: 'save', label: 'Save', key: 'S' },
   { id: 'copy', label: 'Copy', key: 'C' },
   { id: 'print', label: 'Print', key: 'P' },
+  { id: 'code', label: 'Code Shot', key: 'K' },
   { id: 'close', label: 'Close', key: 'X' }
 ]
 

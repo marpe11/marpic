@@ -44,10 +44,14 @@ export interface BlurStroke {
 export type Stroke = DrawStroke | TextStroke | BlurStroke
 
 // Where a blur stroke samples its pixels from (screenshot image space).
+// offsetX/offsetY are the view-space origin of the image (non-zero when the
+// capture is letterboxed, e.g. Window Shot).
 export interface BlurSource {
   img: HTMLImageElement | null
   scaleX: number
   scaleY: number
+  offsetX: number
+  offsetY: number
 }
 
 // Lightshot constants (docs/re/lightshot-spec.md §4.2/§5).
@@ -61,6 +65,8 @@ export const MARKER_ALPHA = 0.3
 export const ARROW_HEAD_ANGLE = Math.PI / 16 // ±11.25°
 export const ARROW_HEAD_FACTOR = 4
 export const DIM_ALPHA = 0.5
+// Lightshot-style fade-in of the dim veil when the overlay opens (ms).
+export const DIM_FADE_MS = 300
 export const DEFAULT_COLOR = '#ff0000'
 export const BLUR_SIZE_MIN = 4
 export const BLUR_SIZE_MAX = 40
@@ -68,5 +74,6 @@ export const BLUR_SIZE_DEFAULT = 10
 
 export const STORAGE_KEYS = {
   color: 'marpic.overlay.color',
-  fontSize: 'marpic.overlay.fontSize'
+  fontSize: 'marpic.overlay.fontSize',
+  codeShotBg: 'marpic.overlay.codeShotBg'
 } as const

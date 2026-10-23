@@ -346,6 +346,8 @@ export default function App(): React.JSX.Element {
       )}
 
       {preview && <PreviewModal clipping={preview} onClose={() => setPreview(null)} />}
+
+      <div className="version-badge">v{__APP_VERSION__}</div>
     </div>
   )
 }

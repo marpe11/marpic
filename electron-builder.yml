@@ -6,6 +6,8 @@ directories:
   output: dist
   buildResources: build
 
+npmRebuild: false
+
 files:
   - out/**
   - package.json

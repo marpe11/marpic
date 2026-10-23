@@ -54,7 +54,7 @@ export function createHistoryWindow(): BrowserWindow {
     ...(isMac
       ? {
           transparent: true,
-          vibrancy: 'under-window' as const,
+          vibrancy: 'popover' as const,
           backgroundColor: '#00000000',
           roundedCorners: true
         }

@@ -12,6 +12,8 @@ import {
   type ResizeZone
 } from './draw'
 import { TextField, type TextDraft } from './TextField'
+import { CodeShotPanel, CODE_SHOT_PANEL_SIZE } from './CodeShotPanel'
+import { codeShotPresetById, composeCodeShot } from './codeShot'
 import {
   ActionsToolbar,
   ACTIONS_TOOLBAR_SIZE,
@@ -22,6 +24,7 @@ import {
 import {
   DEFAULT_COLOR,
   DIM_ALPHA,
+  DIM_FADE_MS,
   FONT_SIZE_DEFAULT,
   BLUR_SIZE_DEFAULT,
   BLUR_SIZE_MAX,
@@ -58,9 +61,23 @@ interface EditorState {
   blurSize: number
   drag: DragSession | null
   textDraft: TextDraft | null
+  // Animated dim of the veil (0 → DIM_ALPHA on open, Lightshot-style fade).
+  dimAlpha: number
+  codeShotOpen: boolean
 }
 
 const MIN_SELECTION = 2
+
+// Where the capture image is drawn in view space. Screen captures match the
+// display aspect and fill the view; Window Shot captures are letterboxed
+// ("contain" fit, centered).
+function imageFitRect(img: HTMLImageElement | null, viewW: number, viewH: number): Rect {
+  if (!img) return { x: 0, y: 0, w: viewW, h: viewH }
+  const scale = Math.min(viewW / img.naturalWidth, viewH / img.naturalHeight)
+  const w = img.naturalWidth * scale
+  const h = img.naturalHeight * scale
+  return { x: (viewW - w) / 2, y: (viewH - h) / 2, w, h }
+}
 
 function loadColor(): string {
   return localStorage.getItem(STORAGE_KEYS.color) ?? DEFAULT_COLOR
@@ -86,7 +103,9 @@ export default function App(): React.JSX.Element {
     strokeWidth: STROKE_WIDTH_DEFAULT,
     blurSize: BLUR_SIZE_DEFAULT,
     drag: null,
-    textDraft: null
+    textDraft: null,
+    dimAlpha: 0,
+    codeShotOpen: false
   })
   const [, setTick] = useState(0)
   const bump = (): void => setTick((t) => t + 1)
@@ -105,38 +124,52 @@ export default function App(): React.JSX.Element {
     ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0)
     ctx.clearRect(0, 0, s.viewW, s.viewH)
 
+    const fit = imageFitRect(img, s.viewW, s.viewH)
+
     if (img) {
-      // Dimming: whole screenshot at 50% alpha over the (transparent) desktop.
-      ctx.globalAlpha = DIM_ALPHA
-      ctx.drawImage(img, 0, 0, s.viewW, s.viewH)
-      ctx.globalAlpha = 1
-    } else {
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'
-      ctx.fillRect(0, 0, s.viewW, s.viewH)
+      // Frozen screen at full brightness. The dimming is NOT done via image
+      // alpha: this window is transparent, so a semi-transparent image would
+      // blend with the live desktop behind it — which shows the same content
+      // and makes the dim invisible. Real dimming needs an opaque image plus
+      // a black veil on top (Lightshot drawRect behavior).
+      ctx.drawImage(img, fit.x, fit.y, fit.w, fit.h)
     }
+
+    // Veil over everything (frozen capture, or live desktop when no capture
+    // is loaded). Animating dimAlpha 0 → DIM_ALPHA is the open fade.
+    ctx.fillStyle = `rgba(0, 0, 0, ${s.dimAlpha})`
+    ctx.fillRect(0, 0, s.viewW, s.viewH)
 
     const sel = s.selection
     if (img && sel && sel.w > 0 && sel.h > 0) {
-      const scaleX = img.naturalWidth / s.viewW
-      const scaleY = img.naturalHeight / s.viewH
-      // Selected region redrawn at full brightness.
-      ctx.drawImage(
-        img,
-        sel.x * scaleX,
-        sel.y * scaleY,
-        sel.w * scaleX,
-        sel.h * scaleY,
-        sel.x,
-        sel.y,
-        sel.w,
-        sel.h
-      )
+      const scaleX = img.naturalWidth / fit.w
+      const scaleY = img.naturalHeight / fit.h
+      // Selected region redrawn at full brightness (clipped to the image).
+      const cx = Math.max(sel.x, fit.x)
+      const cy = Math.max(sel.y, fit.y)
+      const cw = Math.min(sel.x + sel.w, fit.x + fit.w) - cx
+      const ch = Math.min(sel.y + sel.h, fit.y + fit.h) - cy
+      if (cw > 0 && ch > 0) {
+        ctx.drawImage(
+          img,
+          (cx - fit.x) * scaleX,
+          (cy - fit.y) * scaleY,
+          cw * scaleX,
+          ch * scaleY,
+          cx,
+          cy,
+          cw,
+          ch
+        )
+      }
     }
 
     const blurSource: BlurSource = {
       img,
-      scaleX: img ? img.naturalWidth / s.viewW : 1,
-      scaleY: img ? img.naturalHeight / s.viewH : 1
+      scaleX: img ? img.naturalWidth / fit.w : 1,
+      scaleY: img ? img.naturalHeight / fit.h : 1,
+      offsetX: fit.x,
+      offsetY: fit.y
     }
     for (const stroke of s.strokes) drawStroke(ctx, stroke, blurSource)
     if (s.liveStroke) drawStroke(ctx, s.liveStroke, blurSource)
@@ -162,6 +195,17 @@ export default function App(): React.JSX.Element {
     const displayId = Number(new URLSearchParams(window.location.hash.slice(1)).get('displayId'))
     if (!window.marpic || !Number.isFinite(displayId)) return
 
+    // Lightshot-style fade: veil eases from clear to DIM_ALPHA on open.
+    let raf = 0
+    const fadeStart = performance.now()
+    const fadeTick = (now: number): void => {
+      const t = Math.min(1, (now - fadeStart) / DIM_FADE_MS)
+      st.current.dimAlpha = DIM_ALPHA * (1 - (1 - t) * (1 - t)) // ease-out quad
+      render()
+      if (t < 1) raf = requestAnimationFrame(fadeTick)
+    }
+    raf = requestAnimationFrame(fadeTick)
+
     let cancelled = false
     window.marpic
       .getOverlayCapture(displayId)
@@ -171,7 +215,12 @@ export default function App(): React.JSX.Element {
         img.onload = () => {
           if (cancelled) return
           imgRef.current = img
+          if (capture.kind === 'window') {
+            // Window Shot: the window arrives pre-selected, ready to copy/save.
+            st.current.selection = imageFitRect(img, st.current.viewW, st.current.viewH)
+          }
           render()
+          bump()
         }
         img.src = capture.dataUrl
       })
@@ -190,6 +239,7 @@ export default function App(): React.JSX.Element {
     window.addEventListener('resize', onResize)
     return () => {
       cancelled = true
+      cancelAnimationFrame(raf)
       window.removeEventListener('resize', onResize)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -231,38 +281,48 @@ export default function App(): React.JSX.Element {
     bump()
   }
 
-  // Final composition: crop × scaleFactor plus every stroke rasterized.
-  const composeFinal = (): string | null => {
+  // Final composition: crop (clipped to the image) plus every stroke
+  // rasterized at the capture's native resolution.
+  const composeCrop = (): HTMLCanvasElement | null => {
     const s = st.current
     const img = imgRef.current
     const sel = s.selection
     if (!img || !sel || sel.w < MIN_SELECTION || sel.h < MIN_SELECTION) return null
 
-    const scaleX = img.naturalWidth / s.viewW
-    const scaleY = img.naturalHeight / s.viewH
+    const fit = imageFitRect(img, s.viewW, s.viewH)
+    const cropX = Math.max(sel.x, fit.x)
+    const cropY = Math.max(sel.y, fit.y)
+    const cropW = Math.min(sel.x + sel.w, fit.x + fit.w) - cropX
+    const cropH = Math.min(sel.y + sel.h, fit.y + fit.h) - cropY
+    if (cropW < MIN_SELECTION || cropH < MIN_SELECTION) return null
+
+    const scaleX = img.naturalWidth / fit.w
+    const scaleY = img.naturalHeight / fit.h
     const out = document.createElement('canvas')
-    out.width = Math.max(1, Math.round(sel.w * scaleX))
-    out.height = Math.max(1, Math.round(sel.h * scaleY))
+    out.width = Math.max(1, Math.round(cropW * scaleX))
+    out.height = Math.max(1, Math.round(cropH * scaleY))
     const ctx = out.getContext('2d')
     if (!ctx) return null
 
     ctx.drawImage(
       img,
-      sel.x * scaleX,
-      sel.y * scaleY,
-      sel.w * scaleX,
-      sel.h * scaleY,
+      (cropX - fit.x) * scaleX,
+      (cropY - fit.y) * scaleY,
+      cropW * scaleX,
+      cropH * scaleY,
       0,
       0,
       out.width,
       out.height
     )
     ctx.scale(scaleX, scaleY)
-    ctx.translate(-sel.x, -sel.y)
-    const blurSource: BlurSource = { img, scaleX, scaleY }
+    ctx.translate(-cropX, -cropY)
+    const blurSource: BlurSource = { img, scaleX, scaleY, offsetX: fit.x, offsetY: fit.y }
     for (const stroke of s.strokes) drawStroke(ctx, stroke, blurSource)
-    return out.toDataURL('image/png')
+    return out
   }
+
+  const composeFinal = (): string | null => composeCrop()?.toDataURL('image/png') ?? null
 
   const runAction = (action: ActionId): void => {
     if (!window.marpic) {
@@ -271,6 +331,11 @@ export default function App(): React.JSX.Element {
     }
     if (action === 'close') {
       window.marpic.closeOverlays().catch((error: unknown) => console.error('[overlay] close failed:', error))
+      return
+    }
+    if (action === 'code') {
+      st.current.codeShotOpen = !st.current.codeShotOpen
+      bump()
       return
     }
     const dataUrl = composeFinal()
@@ -292,6 +357,22 @@ export default function App(): React.JSX.Element {
         }
       })
       .catch((error: unknown) => console.error(`[overlay] ${action} failed:`, error))
+  }
+
+  // Code Shot: frame the crop (gradient + window chrome) and copy/save it.
+  const runCodeShot = (kind: 'copy' | 'save'): void => {
+    if (!window.marpic) return
+    const crop = composeCrop()
+    if (!crop) {
+      console.warn('[overlay] code shot ignored: no selection or no capture')
+      return
+    }
+    const preset = codeShotPresetById(localStorage.getItem(STORAGE_KEYS.codeShotBg))
+    const dataUrl = composeCodeShot(crop, preset)
+    if (!dataUrl) return
+    const promise =
+      kind === 'save' ? window.marpic.saveScreenshot({ dataUrl }) : window.marpic.copyScreenshot(dataUrl)
+    promise.catch((error: unknown) => console.error(`[overlay] code shot ${kind} failed:`, error))
   }
 
   const setCursor = (cursor: string): void => {
@@ -478,6 +559,9 @@ export default function App(): React.JSX.Element {
         if (s.textDraft) {
           s.textDraft = null
           bump()
+        } else if (s.codeShotOpen) {
+          s.codeShotOpen = false
+          bump()
         } else if (s.activeTool) {
           // Release the tool (and any half-drawn stroke) like Lightshot.
           s.activeTool = null
@@ -521,6 +605,11 @@ export default function App(): React.JSX.Element {
       if (mod && key === 'c') {
         e.preventDefault()
         runAction('copy')
+        return
+      }
+      if (mod && key === 'k') {
+        e.preventDefault()
+        runAction('code')
         return
       }
       if (mod && key === 'p') {
@@ -642,6 +731,27 @@ export default function App(): React.JSX.Element {
           top={actionsToolbarPos.top}
           shortcutPrefix={shortcutPrefix}
           onAction={runAction}
+        />
+      )}
+      {sel && s.codeShotOpen && actionsToolbarPos && (
+        <CodeShotPanel
+          left={clamp(
+            actionsToolbarPos.left + ACTIONS_TOOLBAR_SIZE.width - CODE_SHOT_PANEL_SIZE.width,
+            4,
+            Math.max(4, s.viewW - CODE_SHOT_PANEL_SIZE.width - 4)
+          )}
+          top={
+            actionsToolbarPos.top - CODE_SHOT_PANEL_SIZE.height - 8 >= 4
+              ? actionsToolbarPos.top - CODE_SHOT_PANEL_SIZE.height - 8
+              : actionsToolbarPos.top + ACTIONS_TOOLBAR_SIZE.height + 8
+          }
+          selectedPresetId={codeShotPresetById(localStorage.getItem(STORAGE_KEYS.codeShotBg)).id}
+          onSelectPreset={(id) => {
+            localStorage.setItem(STORAGE_KEYS.codeShotBg, id)
+            bump()
+          }}
+          onCopy={() => runCodeShot('copy')}
+          onSave={() => runCodeShot('save')}
         />
       )}
     </div>

@@ -10,7 +10,8 @@ import type {
   MarpicSettings,
   OverlayCapture,
   ScreenshotSave,
-  TypeFacet
+  TypeFacet,
+  WindowInfo
 } from '../shared/types'
 
 const api: MarpicApi = {
@@ -32,6 +33,11 @@ const api: MarpicApi = {
     ipcRenderer.invoke(IpcChannels.ScreenshotCopy, dataUrl),
   printScreenshot: (dataUrl: string): Promise<void> =>
     ipcRenderer.invoke(IpcChannels.ScreenshotPrint, dataUrl),
+  startWindowShot: (): Promise<void> => ipcRenderer.invoke(IpcChannels.WindowShotStart),
+  listWindows: (): Promise<WindowInfo[]> => ipcRenderer.invoke(IpcChannels.WindowShotList),
+  pickWindow: (sourceId: string): Promise<void> =>
+    ipcRenderer.invoke(IpcChannels.WindowShotPick, sourceId),
+  closeWindowShot: (): Promise<void> => ipcRenderer.invoke(IpcChannels.WindowShotClose),
   listClippingsFiltered: (filter: ClippingFilter): Promise<Clipping[]> =>
     ipcRenderer.invoke(IpcChannels.ClippingsListFiltered, filter),
   copyClipping: (id: number, asPlainText?: boolean): Promise<void> =>
@@ -54,6 +60,8 @@ const api: MarpicApi = {
   getSettings: (): Promise<MarpicSettings> => ipcRenderer.invoke(IpcChannels.SettingsGet),
   setSetting: <K extends keyof MarpicSettings>(key: K, value: MarpicSettings[K]): Promise<void> =>
     ipcRenderer.invoke(IpcChannels.SettingsSet, key, value),
+  closeSettingsWindow: (): Promise<void> =>
+    ipcRenderer.invoke(IpcChannels.SettingsWindowClose),
   setWatcherPaused: (paused: boolean): Promise<void> =>
     ipcRenderer.invoke(IpcChannels.WatcherSetPaused, paused),
   isWatcherPaused: (): Promise<boolean> => ipcRenderer.invoke(IpcChannels.WatcherIsPaused),
