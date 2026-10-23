@@ -3,13 +3,14 @@ const { app, clipboard, ClipboardItem, nativeImage } = require('electron')
 
 app.whenReady().then(async () => {
   const size = 16
+  const seed = Number(process.env.SEED ?? 0)
   const buf = Buffer.alloc(size * size * 4)
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const i = (y * size + x) * 4
-      buf[i] = 255 // blue-ish square with gradient
-      buf[i + 1] = Math.round((x / size) * 255)
-      buf[i + 2] = Math.round((y / size) * 255)
+      buf[i] = (255 - seed) & 0xff
+      buf[i + 1] = (Math.round((x / size) * 255) + seed) & 0xff
+      buf[i + 2] = (Math.round((y / size) * 255) + seed * 2) & 0xff
       buf[i + 3] = 255
     }
   }

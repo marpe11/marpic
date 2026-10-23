@@ -2,9 +2,19 @@ import { clipboard } from 'electron'
 import { createHash } from 'node:crypto'
 import { EventEmitter } from 'node:events'
 
-export interface ClipboardTextChange {
-  kind: 'text'
-  text: string
+export interface ClipboardImagePayload {
+  buffer: Buffer
+  mime: string
+}
+
+/**
+ * A single clipboard observation. Text and image are read in the SAME pass and
+ * consolidated into one event: apps that put both on the pasteboard (browsers
+ * put alt text/URL + image) produce ONE clipping with multiple types.
+ */
+export interface ClipboardChange {
+  text: string | null
+  image: ClipboardImagePayload | null
   hash: string
   /** macOS transient pasteboard markers — content meant to be skipped by managers. */
   transient: boolean
@@ -12,20 +22,9 @@ export interface ClipboardTextChange {
   concealed: boolean
 }
 
-export interface ClipboardImageChange {
-  kind: 'image'
-  buffer: Buffer
-  mime: string
-  hash: string
-  transient: boolean
-  concealed: boolean
-}
-
-export type ClipboardChange = ClipboardTextChange | ClipboardImageChange
-
 export interface ClipboardWatcherEvents {
   change: (change: ClipboardChange) => void
-  /** Content whose hash matches a recent clipping — caller should move it to the top. */
+  /** Content whose hash matches a known clipping — caller should move it to the top. */
   duplicate: (hash: string) => void
 }
 
@@ -57,6 +56,15 @@ function sha256(data: string | Buffer): string {
   return createHash('sha256').update(data).digest('hex')
 }
 
+/** Combined content hash: same formula for polls and for the self-write guard. */
+export function hashContent(image: Buffer | null, text: string | null): string {
+  const hash = createHash('sha256')
+  if (image) hash.update(image)
+  hash.update('')
+  if (text) hash.update(text)
+  return hash.digest('hex')
+}
+
 async function hasRawFormat(format: string): Promise<boolean> {
   if (process.platform !== 'darwin') return false
   try {
@@ -68,8 +76,8 @@ async function hasRawFormat(format: string): Promise<boolean> {
 }
 
 export interface ClipboardWatcherOptions {
-  /** Returns true when the hash matches one of the N most recent clippings. */
-  isRecentHash: (hash: string) => boolean
+  /** Returns true when the hash already belongs to a stored clipping. */
+  isKnownHash: (hash: string) => boolean
   pollIntervalMs?: number
 }
 
@@ -83,12 +91,12 @@ export class ClipboardWatcher extends EventEmitter {
   private running = false
   private polling = false
   private suppressedHashes = new Set<string>()
-  private readonly isRecentHash: (hash: string) => boolean
+  private readonly isKnownHash: (hash: string) => boolean
   private readonly pollIntervalMs: number
 
   constructor(options: ClipboardWatcherOptions) {
     super()
-    this.isRecentHash = options.isRecentHash
+    this.isKnownHash = options.isKnownHash
     this.pollIntervalMs = options.pollIntervalMs ?? POLL_INTERVAL_MS
   }
 
@@ -113,14 +121,16 @@ export class ClipboardWatcher extends EventEmitter {
 
   /**
    * Auto-restore guard: call before writing to the clipboard from inside the app
-   * so the next observation of that content is not recaptured.
+   * so the next observation of that content is not recaptured. Only reliable for
+   * text — the system re-encodes images, so image self-writes are handled by
+   * content (bitmap) dedup in the manager instead.
    */
   suppressNext(hash: string): void {
     this.suppressedHashes.add(hash)
   }
 
-  suppressContent(content: string | Buffer): void {
-    this.suppressNext(sha256(content))
+  suppressText(text: string): void {
+    this.suppressNext(hashContent(null, text))
   }
 
   private async poll(): Promise<void> {
@@ -137,24 +147,14 @@ export class ClipboardWatcher extends EventEmitter {
         hasRawFormat(MAC_CONCEALED_FORMAT)
       ])
 
-      // Image first — a screenshot/copy-image has priority over any text representation.
       const image = await this.readImage()
-      if (image) {
-        this.handle(sha256(image.buffer), {
-          kind: 'image',
-          buffer: image.buffer,
-          mime: image.mime,
-          hash: sha256(image.buffer),
-          transient,
-          concealed
-        })
-        return
-      }
+      const rawText = await clipboard.readText()
+      const text = rawText && rawText.trim().length > 0 ? rawText : null
 
-      const text = await clipboard.readText()
-      if (text && text.trim().length > 0) {
-        this.handle(sha256(text), { kind: 'text', text, hash: sha256(text), transient, concealed })
-      }
+      if (!image && !text) return
+
+      const hash = hashContent(image?.buffer ?? null, text)
+      this.handle(hash, { text, image, hash, transient, concealed })
     } catch (error) {
       console.error('[clipboard] poll failed:', error)
     } finally {
@@ -168,14 +168,14 @@ export class ClipboardWatcher extends EventEmitter {
 
     if (this.suppressedHashes.delete(hash)) return
     if (change.transient) return
-    if (this.isRecentHash(hash)) {
+    if (this.isKnownHash(hash)) {
       this.emit('duplicate', hash)
       return
     }
     this.emit('change', change)
   }
 
-  private async readImage(): Promise<{ buffer: Buffer; mime: string } | null> {
+  private async readImage(): Promise<ClipboardImagePayload | null> {
     try {
       const items = await clipboard.read()
       for (const item of items) {

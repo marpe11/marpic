@@ -31,10 +31,15 @@ body,
   display: flex;
   gap: 4px;
   padding: 6px;
-  background: rgba(24, 24, 27, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  /* Liquid Glass floating pill */
+  background: rgba(32, 32, 36, 0.55);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.16),
+    0 10px 32px rgba(0, 0, 0, 0.45);
   z-index: 10;
 }
 
@@ -55,19 +60,23 @@ body,
   height: 28px;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
-  color: #e4e4e7;
+  color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
+  transition: background 120ms ease;
 }
 
 .tool-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .tool-btn.active {
-  background: #2563eb;
+  background: #0a84ff;
   color: #ffffff;
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.25),
+    0 2px 8px rgba(10, 132, 255, 0.45);
 }
 
 .tool-btn:disabled {
@@ -93,21 +102,22 @@ body,
   gap: 6px;
   padding: 6px 10px;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
-  color: #e4e4e7;
+  color: rgba(255, 255, 255, 0.85);
   font: 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   cursor: pointer;
   white-space: nowrap;
+  transition: background 120ms ease;
 }
 
 .action-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .action-btn kbd {
   font: 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #a1a1aa;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .text-field {

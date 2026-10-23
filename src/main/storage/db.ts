@@ -1,7 +1,8 @@
 import Database from 'better-sqlite3'
-import { app } from 'electron'
-import { mkdirSync } from 'node:fs'
+import { app, nativeImage } from 'electron'
+import { mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { createHash } from 'node:crypto'
 import type {
   AppFacet,
   Clipping,
@@ -14,6 +15,27 @@ import type {
 } from '../../shared/types'
 
 let db: Database.Database | null = null
+
+/**
+ * Pixel-level hash of an image file. The system clipboard re-encodes images on
+ * write/read, so byte-level PNG hashes are not stable; the decoded bitmap is.
+ */
+function bitmapHashOfFile(path: string): string | null {
+  try {
+    const image = nativeImage.createFromBuffer(readFileSync(path))
+    const size = image.getSize()
+    if (size.width === 0 || size.height === 0) return null
+    const hash = createHash('sha256')
+    hash.update(`${size.width}x${size.height}:`)
+    hash.update(image.toBitmap())
+    return hash.digest('hex')
+  } catch {
+    return null
+  }
+}
+
+/** clipping id → bitmap hash of its blob (lazily computed, insert-time dedup). */
+const insertBitmapCache = new Map<number, string | null>()
 
 const SCHEMA_V1 = `
 CREATE TABLE IF NOT EXISTS clippings (
@@ -121,6 +143,32 @@ export function getDb(): Database.Database {
 }
 
 export function insertClipping(clipping: NewClipping): Clipping | null {
+  // Content-level dedup for image clippings: the same pixels may arrive with
+  // different bytes (clipboard re-encoding, or a race between the watcher and
+  // the screenshot module's Copy). Merges types into the existing row and moves
+  // it to the top instead of creating a duplicate.
+  if (clipping.blobPath) {
+    const target = bitmapHashOfFile(clipping.blobPath)
+    if (target) {
+      for (const row of listRecentBlobClippings(50)) {
+        let known = insertBitmapCache.get(row.id)
+        if (known === undefined) {
+          known = row.blobPath ? bitmapHashOfFile(row.blobPath) : null
+          insertBitmapCache.set(row.id, known)
+        }
+        if (known !== null && known === target) {
+          const existing = getClipping(row.id)
+          if (!existing) continue
+          const merged = [...new Set([...existing.types, ...clipping.types])]
+          getDb()
+            .prepare('UPDATE clippings SET types = ?, created_at = ? WHERE id = ?')
+            .run(JSON.stringify(merged), Date.now(), row.id)
+          return getClipping(row.id)
+        }
+      }
+    }
+  }
+
   const stmt = getDb().prepare(
     `INSERT OR IGNORE INTO clippings
        (types, content, source_app, source_icon, window_title, created_at, hash, sensitive, blob_path, content_preview)
@@ -164,6 +212,32 @@ export function listRecentHashes(limit = 50): string[] {
     .prepare('SELECT hash FROM clippings ORDER BY created_at DESC LIMIT ?')
     .all(limit) as { hash: string }[]
   return rows.map((r) => r.hash)
+}
+
+/** Recent clippings that carry a blob (images/screenshots) — for bitmap dedup. */
+export function listRecentBlobClippings(limit = 50): Pick<Clipping, 'id' | 'hash' | 'blobPath'>[] {
+  const rows = getDb()
+    .prepare(
+      `SELECT id, hash, blob_path FROM clippings
+       WHERE blob_path IS NOT NULL ORDER BY created_at DESC LIMIT ?`
+    )
+    .all(limit) as { id: number; hash: string; blob_path: string }[]
+  return rows.map((r) => ({ id: r.id, hash: r.hash, blobPath: r.blob_path }))
+}
+
+/**
+ * Upgrades a recent text-only clipping with an image payload (browser copy that
+ * exposed text first and the image on a later poll) instead of inserting a
+ * second clipping.
+ */
+export function upgradeClippingWithImage(id: number, blobPath: string): Clipping | null {
+  const row = getClipping(id)
+  if (!row) return null
+  const types = [...new Set([...row.types, 'image' as const])]
+  getDb()
+    .prepare('UPDATE clippings SET types = ?, blob_path = ?, created_at = ? WHERE id = ?')
+    .run(JSON.stringify(types), blobPath, Date.now(), id)
+  return getClipping(id)
 }
 
 export function getClipping(id: number): Clipping | null {

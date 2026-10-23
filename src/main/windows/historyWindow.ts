@@ -1,7 +1,11 @@
-import { app, BrowserWindow, screen } from 'electron'
+import { app, BrowserWindow, nativeTheme, screen } from 'electron'
 import { join } from 'node:path'
 import { IpcChannels } from '../../shared/ipc-channels'
 import { getSetting } from '../storage/settings'
+
+// The UI is designed dark-only; pin the theme so macOS vibrancy renders a
+// dark material even when the system is in light mode.
+nativeTheme.themeSource = 'dark'
 
 let historyWindow: BrowserWindow | null = null
 let pinned = false
@@ -33,6 +37,8 @@ export function createHistoryWindow(): BrowserWindow {
     return historyWindow
   }
 
+  const isMac = process.platform === 'darwin'
+
   historyWindow = new BrowserWindow({
     width: 600,
     height: 400,
@@ -42,6 +48,17 @@ export function createHistoryWindow(): BrowserWindow {
     frame: false,
     skipTaskbar: true,
     resizable: true,
+    // Liquid Glass (macOS): real desktop blur shines through the window via
+    // NSVisualEffectView; the renderer paints translucent glass on top.
+    // Other platforms keep the opaque fallback background from CSS.
+    ...(isMac
+      ? {
+          transparent: true,
+          vibrancy: 'under-window' as const,
+          backgroundColor: '#00000000',
+          roundedCorners: true
+        }
+      : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false,
