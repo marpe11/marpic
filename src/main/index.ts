@@ -1,6 +1,7 @@
 import { app } from 'electron'
 import { ClipboardManager, initClipboardManager } from './clipboard/manager'
 import { registerIpcHandlers } from './ipc'
+import { applyLaunchAtLogin } from './launchAtLogin'
 import { registerScreenshotIpc, startScreenshotCapture, startWindowShot } from './screenshot'
 import { defaultShortcuts, registerShortcuts, unregisterShortcuts } from './shortcuts'
 import { deleteBlob } from './storage/blobs'
@@ -33,6 +34,9 @@ if (!gotLock) {
     let shortcuts
     try {
       shortcuts = getSetting('shortcuts')
+      // Re-apply at every boot so the OS registration survives app updates
+      // and reinstalls (new exe path on Windows).
+      applyLaunchAtLogin(getSetting('launchAtLogin'))
     } catch {
       shortcuts = defaultShortcuts()
     }

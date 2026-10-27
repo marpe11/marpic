@@ -11,6 +11,7 @@ const DEFAULTS: MarpicSettings = {
   gridColumns: 3,
   defaultAction: 'copy',
   pinned: false,
+  launchAtLogin: false,
   shortcuts: defaultShortcuts()
 }
 

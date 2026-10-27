@@ -77,6 +77,7 @@ export interface MarpicSettings {
   gridColumns: number
   defaultAction: DefaultAction
   pinned: boolean
+  launchAtLogin: boolean
   shortcuts: ShortcutConfig
 }
 

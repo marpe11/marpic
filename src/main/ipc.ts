@@ -19,6 +19,7 @@ import {
   toggleFavorite
 } from './storage/db'
 import { getAllSettings, setSetting } from './storage/settings'
+import { applyLaunchAtLogin } from './launchAtLogin'
 import { startScreenshotCapture } from './screenshot'
 import { reregisterShortcuts } from './shortcuts'
 import { updateTrayShortcuts } from './tray'
@@ -123,6 +124,7 @@ export function registerIpcHandlers(manager: ClipboardManager): void {
     <K extends keyof MarpicSettings>(_event: unknown, key: K, value: MarpicSettings[K]): void => {
       setSetting(key, value)
       if (key === 'pinned') setPinned(value as boolean)
+      if (key === 'launchAtLogin') applyLaunchAtLogin(value as boolean)
       if (key === 'historyLimit' || key === 'historyDays') manager.applyEviction()
       if (key === 'shortcuts') {
         const config = value as ShortcutConfig

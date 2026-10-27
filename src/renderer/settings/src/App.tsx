@@ -78,6 +78,13 @@ export default function App(): React.JSX.Element {
     void window.marpic.setSetting('shortcuts', DEFAULT_SHORTCUTS)
   }
 
+  const toggleLaunchAtLogin = (): void => {
+    if (!settings) return
+    const value = !settings.launchAtLogin
+    setSettings({ ...settings, launchAtLogin: value })
+    void window.marpic.setSetting('launchAtLogin', value)
+  }
+
   return (
     <div className="settings">
       <div className="titlebar">
@@ -92,6 +99,24 @@ export default function App(): React.JSX.Element {
       </div>
 
       <div className="settings-body">
+        <section className="settings-section">
+          <div className="settings-heading">General</div>
+          <div className="settings-row settings-row-spread">
+            <span className="settings-label">Launch at login</span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={settings?.launchAtLogin ?? false}
+              className={`settings-toggle${settings?.launchAtLogin ? ' on' : ''}`}
+              disabled={!settings}
+              onClick={toggleLaunchAtLogin}
+            />
+          </div>
+          <div className="settings-hint">
+            Start Marpic automatically when you sign in. It stays in the tray.
+          </div>
+        </section>
+
         <section className="settings-section">
           <div className="settings-heading">History</div>
           <div className="settings-row">
