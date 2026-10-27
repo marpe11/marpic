@@ -12,7 +12,7 @@
 
 ---
 
-Two apps in one: everything you copy is kept in a searchable history, and every screenshot you take automatically lands in that same history. Inspired by [Pasta](https://apps.apple.com/app/pasta-clipboard-manager/id1438389787) (clipboard) and [Lightshot](https://app.prntscr.com/) (screenshots), rebuilt as free and open source software.
+Two apps in one: everything you copy is kept in a searchable history, and every screenshot you take automatically lands in that same history. Free, open source and local-first.
 
 ![Marpic history](docs/screenshots/history.png)
 
@@ -20,8 +20,8 @@ Two apps in one: everything you copy is kept in a searchable history, and every 
 
 - **Press Print → saved → recoverable.** A copied screenshot instantly becomes a clipboard history item. No more hunting for lost files in folders.
 - **Panel near the cursor.** `Ctrl+Alt+V` opens the history right where you're working; `Enter` pastes back into the previous app.
-- **Full screenshot editor.** Selection with live dimensions, arrows, rectangles, marker, text, blur — Lightshot style.
-- **Code Shot.** Frames your crop inside a macOS-style window over a gradient background (ray.so/carbon aesthetic) — perfect for sharing code.
+- **Full screenshot editor.** Selection with live dimensions, arrows, rectangles, marker, text and blur.
+- **Code Shot.** Frames your crop inside a macOS-style window over a gradient background — perfect for sharing code.
 - **Local-first and private.** Everything in SQLite on your machine. No account, no sync, no telemetry.
 
 ## Features
@@ -75,19 +75,11 @@ All global shortcuts can be remapped in Preferences.
 
 ## Installation
 
-Download the installer from the [**Releases**](https://github.com/marpe11/marpic/releases) page:
-
-| Platform | File |
-|---|---|
-| Windows | `Marpic Setup x.y.z.exe` (x64 and arm64) |
-| macOS | `.dmg` |
-| Linux | `.AppImage` / `.deb` |
-
-Or build it yourself from source:
+For now, distribution is via local build:
 
 ```bash
 npm install
-npm run dist   # outputs the installer to dist/
+npm run dist   # outputs the installer to dist/ (Windows x64/arm64, macOS dmg, Linux AppImage/deb)
 ```
 
 ## Development
@@ -105,7 +97,7 @@ npm run dist       # package with electron-builder to dist/
 | Layer | Choice |
 |---|---|
 | Framework | Electron + electron-vite + TypeScript |
-| UI | React 18, custom CSS (dark, Pasta-style) |
+| UI | React 18, custom CSS (dark theme) |
 | Persistence | better-sqlite3 (WAL) + on-disk blobs |
 | Screen capture | `desktopCapturer` (native on all 3 platforms) |
 | Packaging | electron-builder (NSIS / dmg / AppImage) |

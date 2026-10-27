@@ -12,7 +12,7 @@
 
 ---
 
-Dois apps em um só: tudo que você copia fica guardado num histórico pesquisável, e todo screenshot que você tira cai automaticamente nesse mesmo histórico. Inspirado no [Pasta](https://apps.apple.com/app/pasta-clipboard-manager/id1438389787) (clipboard) e no [Lightshot](https://app.prntscr.com/) (screenshots), reconstruídos de forma livre e open source.
+Dois apps em um só: tudo que você copia fica guardado num histórico pesquisável, e todo screenshot que você tira cai automaticamente nesse mesmo histórico. Livre, open source e local-first.
 
 ![Histórico do Marpic](docs/screenshots/history.png)
 
@@ -20,8 +20,8 @@ Dois apps em um só: tudo que você copia fica guardado num histórico pesquisá
 
 - **Apertou Print → salvou → recuperou.** O screenshot copiado vira um item do histórico do clipboard na hora. Nada de procurar arquivo perdido em pasta.
 - **Painel perto do cursor.** `Ctrl+Alt+V` abre o histórico onde você está trabalhando; `Enter` cola de volta no app anterior.
-- **Editor de screenshot completo.** Seleção com dimensões ao vivo, setas, retângulos, marcador, texto, blur — estilo Lightshot.
-- **Code Shot.** Emoldura o recorte numa janela estilo macOS com gradiente de fundo (estética ray.so/carbon) — perfeito para compartilhar código.
+- **Editor de screenshot completo.** Seleção com dimensões ao vivo, setas, retângulos, marcador, texto e blur.
+- **Code Shot.** Emoldura o recorte numa janela estilo macOS com gradiente de fundo — perfeito para compartilhar código.
 - **Local-first e privado.** Tudo em SQLite na sua máquina. Sem conta, sem sync, sem telemetria.
 
 ## Funcionalidades
@@ -75,19 +75,11 @@ Todos os atalhos globais são reconfiguráveis nas Preferências.
 
 ## Instalação
 
-Baixe o instalador da aba [**Releases**](https://github.com/marpe11/marpic/releases):
-
-| Plataforma | Arquivo |
-|---|---|
-| Windows | `Marpic Setup x.y.z.exe` (x64 e arm64) |
-| macOS | `.dmg` |
-| Linux | `.AppImage` / `.deb` |
-
-Ou gere o seu a partir do código-fonte:
+Por enquanto a distribuição é via build local:
 
 ```bash
 npm install
-npm run dist   # gera o instalador em dist/
+npm run dist   # gera o instalador em dist/ (Windows x64/arm64, macOS dmg, Linux AppImage/deb)
 ```
 
 ## Desenvolvimento
@@ -105,7 +97,7 @@ npm run dist       # empacota com electron-builder em dist/
 | Camada | Escolha |
 |---|---|
 | Framework | Electron + electron-vite + TypeScript |
-| UI | React 18, CSS próprio (dark, estilo Pasta) |
+| UI | React 18, CSS próprio (tema dark) |
 | Persistência | better-sqlite3 (WAL) + blobs em disco |
 | Captura de tela | `desktopCapturer` (nativo nas 3 plataformas) |
 | Distribuição | electron-builder (NSIS / dmg / AppImage) |

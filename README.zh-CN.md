@@ -12,7 +12,7 @@
 
 ---
 
-二合一应用：你复制的所有内容都会保存到可搜索的历史记录中，你截取的每张截图也会自动进入同一个历史记录。灵感来自 [Pasta](https://apps.apple.com/app/pasta-clipboard-manager/id1438389787)（剪贴板）和 [Lightshot](https://app.prntscr.com/)（截图），以自由开源的方式重新构建。
+二合一应用：你复制的所有内容都会保存到可搜索的历史记录中，你截取的每张截图也会自动进入同一个历史记录。自由开源，本地优先。
 
 ![Marpic 历史记录](docs/screenshots/history.png)
 
@@ -20,8 +20,8 @@
 
 - **按下 Print → 保存 → 随时找回。** 复制的截图会立即成为剪贴板历史记录中的一条。再也不用在文件夹里寻找丢失的文件。
 - **面板跟随光标。** `Ctrl+Alt+V` 在你正在工作的位置打开历史记录；按 `Enter` 直接粘贴回之前的应用。
-- **完整的截图编辑器。** 选区实时显示尺寸，支持箭头、矩形、马克笔、文字、模糊——Lightshot 风格。
-- **Code Shot（代码截图）。** 将选区嵌入 macOS 风格的窗口，配上渐变背景（ray.so/carbon 美学）——分享代码的完美选择。
+- **完整的截图编辑器。** 选区实时显示尺寸，支持箭头、矩形、马克笔、文字和模糊。
+- **Code Shot（代码截图）。** 将选区嵌入 macOS 风格的窗口，配上渐变背景——分享代码的完美选择。
 - **本地优先，注重隐私。** 所有数据保存在本机 SQLite 中。无账号、无同步、无遥测。
 
 ## 功能特性
@@ -75,19 +75,11 @@
 
 ## 安装
 
-从 [**Releases**](https://github.com/marpe11/marpic/releases) 页面下载安装包：
-
-| 平台 | 文件 |
-|---|---|
-| Windows | `Marpic Setup x.y.z.exe`（x64 和 arm64） |
-| macOS | `.dmg` |
-| Linux | `.AppImage` / `.deb` |
-
-或者从源码自行构建：
+目前通过本地构建进行分发：
 
 ```bash
 npm install
-npm run dist   # 安装包输出到 dist/
+npm run dist   # 安装包输出到 dist/（Windows x64/arm64、macOS dmg、Linux AppImage/deb）
 ```
 
 ## 开发
@@ -105,7 +97,7 @@ npm run dist       # 使用 electron-builder 打包到 dist/
 | 层次 | 选择 |
 |---|---|
 | 框架 | Electron + electron-vite + TypeScript |
-| UI | React 18，自定义 CSS（深色，Pasta 风格） |
+| UI | React 18，自定义 CSS（深色主题） |
 | 持久化 | better-sqlite3（WAL）+ 磁盘 blob 存储 |
 | 屏幕捕获 | `desktopCapturer`（三大平台原生支持） |
 | 打包分发 | electron-builder（NSIS / dmg / AppImage） |
