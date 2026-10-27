@@ -1,15 +1,25 @@
 # Marpic
 
-**Gerenciador de clipboard + ferramenta de captura de tela** para Windows, macOS e Linux — dois apps em um só: tudo que você copia fica guardado num histórico pesquisável, e todo screenshot que você tira cai automaticamente nesse mesmo histórico.
+**Gerenciador de clipboard + ferramenta de captura de tela** para Windows, macOS e Linux.
 
-Inspirado no [Pasta](https://apps.apple.com/app/pasta-clipboard-manager/id1438389787) (clipboard) e no [Lightshot](https://app.prntscr.com/) (screenshots), reconstruídos de forma livre e open source.
+![License](https://img.shields.io/badge/licença-MIT-blue)
+![Plataformas](https://img.shields.io/badge/plataformas-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+![Versão](https://img.shields.io/badge/versão-0.1.0-green)
+![Electron](https://img.shields.io/badge/Electron-44-47848f?logo=electron&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=black)
+
+**[English](README.en.md)** | **Português** | **[中文](README.zh-CN.md)**
+
+---
+
+Dois apps em um só: tudo que você copia fica guardado num histórico pesquisável, e todo screenshot que você tira cai automaticamente nesse mesmo histórico. Inspirado no [Pasta](https://apps.apple.com/app/pasta-clipboard-manager/id1438389787) (clipboard) e no [Lightshot](https://app.prntscr.com/) (screenshots), reconstruídos de forma livre e open source.
 
 ![Histórico do Marpic](docs/screenshots/history.png)
 
 ## Por que Marpic?
 
 - **Apertou Print → salvou → recuperou.** O screenshot copiado vira um item do histórico do clipboard na hora. Nada de procurar arquivo perdido em pasta.
-- **Painel perto do cursor.** `Ctrl+Alt+V` abre o histórico onde você está trabalhando; Enter cola de volta no app anterior.
+- **Painel perto do cursor.** `Ctrl+Alt+V` abre o histórico onde você está trabalhando; `Enter` cola de volta no app anterior.
 - **Editor de screenshot completo.** Seleção com dimensões ao vivo, setas, retângulos, marcador, texto, blur — estilo Lightshot.
 - **Code Shot.** Emoldura o recorte numa janela estilo macOS com gradiente de fundo (estética ray.so/carbon) — perfeito para compartilhar código.
 - **Local-first e privado.** Tudo em SQLite na sua máquina. Sem conta, sem sync, sem telemetria.
@@ -22,7 +32,7 @@ Inspirado no [Pasta](https://apps.apple.com/app/pasta-clipboard-manager/id143838
 - **Grid com separação por dia** (Hoje/Ontem/data) e sidebar com filtros por **app de origem**, **tipo**, **favoritos** e **coleções** criadas por você
 - **Busca** por conteúdo, app, tipo e título da janela — com sinônimos (`photo` acha imagens, `password` acha senhas)
 - **Senhas ofuscadas**: gerenciadores de senha são detectados, o conteúdo fica mascarado e só aparece segurando `Alt`
-- Preview com `Espaço`, menu de contexto (copiar, copiar como texto puro, colar, abrir, mostrar na pasta, deletar), **undo/redo de deleções**
+- Preview com `Espaço`, menu de contexto (copiar, copiar como texto puro, colar, abrir, mostrar na pasta, deletar) e **undo/redo de deleções**
 - Ícone na bandeja com pausa da captura, limpeza de histórico e atalhos visíveis ao lado de cada ação
 
 ### 📸 Screenshot
@@ -42,30 +52,38 @@ Inspirado no [Pasta](https://apps.apple.com/app/pasta-clipboard-manager/id143838
 
 ### ⚙️ Preferências
 
-**Iniciar com o sistema** (login items no macOS, registro Run no Windows), atalhos reconfiguráveis com recorder (clique e pressione a nova combinação), limite de histórico por quantidade, e mais por vir.
+**Iniciar com o sistema** (Login Items no macOS, registro Run no Windows), atalhos reconfiguráveis com recorder (clique e pressione a nova combinação), limite de histórico por quantidade, e mais por vir.
 
 ![Preferências](docs/screenshots/settings.png)
 
 ## Atalhos
 
-| Atalho | Ação |
-|---|---|
-| `Ctrl+Alt+V` | Abrir/fechar o painel de histórico |
-| `PrintScreen` | Capturar tela (overlay de seleção) |
-| `Alt+PrintScreen` | Capturar janela (Window Shot) |
-| `Ctrl+1–9` | Copiar item na posição (dentro do painel) |
-| `Ctrl+F` | Buscar |
-| `Ctrl+L` | Favoritar item |
-| `Ctrl+Backspace` | Deletar item |
-| `Espaço` | Preview do item |
-| `Enter` | Ação padrão (copiar/colar) |
-| `Esc` | Fechar painel / cancelar captura |
+| Atalho (Windows/Linux) | Atalho (macOS) | Ação |
+|---|---|---|
+| `Ctrl+Alt+V` | `⌘⌥V` | Abrir/fechar o painel de histórico |
+| `PrintScreen` | `⌘⇧9` | Capturar tela (overlay de seleção) |
+| `Alt+PrintScreen` | `⌘⇧8` | Capturar janela (Window Shot) |
+| `Ctrl+1–9` | `⌘1–9` | Copiar item na posição (dentro do painel) |
+| `Ctrl+F` | `⌘F` | Buscar |
+| `Ctrl+L` | `⌘L` | Favoritar item |
+| `Ctrl+Backspace` | `⌘⌫` | Deletar item |
+| `Espaço` | `Espaço` | Preview do item |
+| `Enter` | `Enter` | Ação padrão (copiar/colar) |
+| `Esc` | `Esc` | Fechar painel / cancelar captura |
 
-No macOS, `Ctrl` vira `⌘`, `PrintScreen` vira `⌘⇧9` e `Alt+PrintScreen` vira `⌘⇧8`. Todos os atalhos globais são reconfiguráveis nas Preferências.
+Todos os atalhos globais são reconfiguráveis nas Preferências.
 
 ## Instalação
 
-Baixe o instalador da aba **Releases** (`Marpic Setup x.y.z.exe` no Windows) ou gere o seu:
+Baixe o instalador da aba [**Releases**](https://github.com/marpe11/marpic/releases):
+
+| Plataforma | Arquivo |
+|---|---|
+| Windows | `Marpic Setup x.y.z.exe` (x64 e arm64) |
+| macOS | `.dmg` |
+| Linux | `.AppImage` / `.deb` |
+
+Ou gere o seu a partir do código-fonte:
 
 ```bash
 npm install
@@ -129,4 +147,4 @@ npx electron scripts/readme-shots-overlay.js
 
 ## Licença
 
-MIT
+[MIT](LICENSE)
