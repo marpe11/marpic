@@ -80,9 +80,7 @@ export function createHistoryWindow(): BrowserWindow {
   }
 
   historyWindow.on('blur', () => {
-    if (!pinned) {
-      hideHistoryWindow()
-    }
+    hideHistoryWindow()
   })
 
   historyWindow.on('closed', () => {

@@ -145,9 +145,7 @@ export default function App(): React.JSX.Element {
       // ⌘V (nut.js), which is out of scope — for now all actions copy.
       await copyClipping(clipping)
       void action
-      if (!stateRef.current.settings?.pinned) {
-        await window.marpic.hideHistory()
-      }
+      await window.marpic.hideHistory()
     },
     [copyClipping]
   )
