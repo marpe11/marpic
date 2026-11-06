@@ -98,6 +98,17 @@ export function Sidebar(props: SidebarProps): React.JSX.Element {
       {entry('history', '🕘 History', { kind: 'history' })}
       {entry('favorites', '★ Favorites', { kind: 'favorites' })}
 
+      <div className="sidebar-heading">Types</div>
+      {types.length === 0 && <div className="sidebar-empty">None yet</div>}
+      {types.map((facet) =>
+        entry(
+          `type-${facet.type}`,
+          `${TYPE_ICONS[facet.type] ?? '•'} ${TYPE_LABELS[facet.type] ?? facet.type}`,
+          { kind: 'type', type: facet.type },
+          <span className="sidebar-count">{facet.count}</span>
+        )
+      )}
+
       <div className="sidebar-heading">Apps</div>
       {apps.length === 0 && <div className="sidebar-empty">None yet</div>}
       {apps.map((app) => (
@@ -119,17 +130,6 @@ export function Sidebar(props: SidebarProps): React.JSX.Element {
           <span className="sidebar-count">{app.count}</span>
         </button>
       ))}
-
-      <div className="sidebar-heading">Types</div>
-      {types.length === 0 && <div className="sidebar-empty">None yet</div>}
-      {types.map((facet) =>
-        entry(
-          `type-${facet.type}`,
-          `${TYPE_ICONS[facet.type] ?? '•'} ${TYPE_LABELS[facet.type] ?? facet.type}`,
-          { kind: 'type', type: facet.type },
-          <span className="sidebar-count">{facet.count}</span>
-        )
-      )}
 
       <div className="sidebar-heading">
         Collections

@@ -357,6 +357,7 @@ body.platform-darwin .sidebar {
   display: grid;
   gap: 10px;
   align-content: start;
+  grid-auto-rows: 150px;
 }
 
 .cell {
@@ -372,7 +373,6 @@ body.platform-darwin .sidebar {
     var(--glass-specular),
     var(--glass-shadow);
   overflow: hidden;
-  min-height: 110px;
   cursor: default;
   transition:
     background 140ms ease,
@@ -413,6 +413,9 @@ body.platform-darwin .sidebar {
   overflow: hidden;
   word-break: break-word;
   user-select: text;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
 }
 
 .cell-sensitive {
@@ -453,8 +456,9 @@ body.platform-darwin .sidebar {
 .cell-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   flex: 1;
+  background: rgba(0, 0, 0, 0.25);
 }
 
 .cell-image-placeholder {
